@@ -32,6 +32,7 @@ export default async function Home() {
           <a href="#how-it-works">How it works</a>
           <a href="#rates">Rates</a>
           <a href="#trust">Security</a>
+          <Link href="/contact">Contact</Link>
         </div>
         <div className="top-actions">
           <Suspense
@@ -318,7 +319,7 @@ export default async function Home() {
       </section>
       <section className="trust-section wrap" id="trust">
         <div className="trust-stamp">
-          v<span>Connect Hub</span>
+          c<span>Connect Hub</span>
         </div>
         <div>
           <div className="section-kicker">YOUR TRUST IS THE WHOLE POINT</div>
@@ -342,13 +343,13 @@ export default async function Home() {
       <footer className="footer">
         <div className="wrap footer-inner">
           <Link className="brand" href="/">
-            <span className="brand-mark">v</span> Connect Hub
+            <span className="brand-mark">c</span> Connect Hub
           </Link>
           <span>© 2026 Connect Hub Financial. A concept platform.</span>
           <div>
             <a href="#trust">Privacy</a>
             <a href="#trust">Terms</a>
-            <a href="mailto:hello@Connect Hub.example">Contact</a>
+            <Link href="/contact">Contact</Link>
           </div>
         </div>
         <div className="wrap footnote">

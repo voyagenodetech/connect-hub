@@ -115,7 +115,7 @@ export default function Dashboard({
           <div className="sidebar-help">
             <b>Need a hand?</b>
             <p>Our team is here if you have questions about your account.</p>
-            <a href="mailto:support@Connect Hub.example">Contact support ↗</a>
+            <Link href="/contact">Contact support ↗</Link>
           </div>
           <div className="profile-mini">
             <span className="profile-avatar">
