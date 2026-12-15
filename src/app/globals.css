@@ -1292,7 +1292,32 @@ button {
     display: none;
   }
   .top-actions {
-    gap: 12px;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .topbar > .brand {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+    gap: 7px;
+  }
+  .topbar > .brand .brand-mark {
+    width: 29px;
+    height: 29px;
+    font-size: 22px;
+  }
+  .top-actions .text-button {
+    padding: 6px 2px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .top-actions .button-small,
+  .topbar > .button-small {
+    gap: 7px;
+    padding: 9px 10px;
+    font-size: 13px;
+    white-space: nowrap;
   }
   .hero {
     grid-template-columns: 1fr;
@@ -1301,7 +1326,18 @@ button {
     gap: 0;
   }
   .hero h1 {
-    font-size: 43px;
+    font-size: clamp(38px, 11vw, 42px);
+  }
+  .hero-actions {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .hero-actions .button {
+    padding: 13px 16px;
+    gap: 9px;
+  }
+  .hero-actions .quiet-link {
+    white-space: nowrap;
   }
   .hero-art {
     height: 405px;

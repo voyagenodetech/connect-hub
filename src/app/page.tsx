@@ -101,7 +101,7 @@ export default async function Home() {
               </Show>
             </Suspense>
             <a className="quiet-link" href="#how-it-works">
-              See how it works <span>↓</span>
+              How it works <span>↓</span>
             </a>
           </div>
           <div className="hero-proof">
