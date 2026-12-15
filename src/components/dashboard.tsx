@@ -54,6 +54,7 @@ export default function Dashboard({
 }) {
   const router = useRouter();
   const [section, setSection] = useState("overview"),
+    [sidebarOpen, setSidebarOpen] = useState(false),
     [notice, setNotice] = useState(""),
     [error, setError] = useState(false),
     [busy, setBusy] = useState(false);
@@ -85,8 +86,14 @@ export default function Dashboard({
   }
   const selectedName = nav.find(([id]) => id === section)?.[2] ?? "Overview";
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
+    <div className={`app-shell ${sidebarOpen ? "sidebar-open" : ""}`}>
+      <button
+        className="sidebar-backdrop"
+        aria-label="Close navigation"
+        onClick={() => setSidebarOpen(false)}
+        tabIndex={sidebarOpen ? 0 : -1}
+      />
+      <aside className="sidebar" id="dashboard-sidebar">
         <Link className="brand" href="/">
           <span className="brand-mark">c</span> Connect Hub
         </Link>
@@ -98,6 +105,7 @@ export default function Dashboard({
               onClick={() => {
                 setSection(id);
                 setNotice("");
+                setSidebarOpen(false);
               }}
               className={`nav-item ${section === id ? "active" : ""}`}
             >
@@ -106,7 +114,7 @@ export default function Dashboard({
             </button>
           ))}
           {isAdmin && (
-            <Link className="nav-item" href="/admin">
+            <Link className="nav-item" href="/admin" onClick={() => setSidebarOpen(false)}>
               <span className="nav-icon">▦</span>Admin workspace
             </Link>
           )}
@@ -131,6 +139,15 @@ export default function Dashboard({
       </aside>
       <div className="workspace">
         <header className="workspace-top">
+          <button
+            className="sidebar-toggle"
+            aria-label={sidebarOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={sidebarOpen}
+            aria-controls="dashboard-sidebar"
+            onClick={() => setSidebarOpen((open) => !open)}
+          >
+            <span aria-hidden="true">{sidebarOpen ? "×" : "☰"}</span>
+          </button>
           <div className="crumb">
             Workspace&nbsp; / &nbsp;<b>{selectedName}</b>
           </div>

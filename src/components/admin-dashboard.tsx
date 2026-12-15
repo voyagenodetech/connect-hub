@@ -73,6 +73,7 @@ export default function AdminDashboard({
 }) {
   const router = useRouter();
   const [section, setSection] = useState("overview"),
+    [sidebarOpen, setSidebarOpen] = useState(false),
     [notice, setNotice] = useState(""),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(false);
@@ -102,8 +103,14 @@ export default function AdminDashboard({
   const title = nav.find((n) => n[0] === section)?.[2] ?? "Overview",
     pending = loans.filter((l) => l.status === "pending").length;
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
+    <div className={`app-shell ${sidebarOpen ? "sidebar-open" : ""}`}>
+      <button
+        className="sidebar-backdrop"
+        aria-label="Close navigation"
+        onClick={() => setSidebarOpen(false)}
+        tabIndex={sidebarOpen ? 0 : -1}
+      />
+      <aside className="sidebar" id="admin-sidebar">
         <Link className="brand" href="/">
           <span className="brand-mark">c</span> Connect Hub
         </Link>
@@ -112,7 +119,10 @@ export default function AdminDashboard({
           {nav.map(([id, icon, label]) => (
             <button
               key={id}
-              onClick={() => setSection(id)}
+              onClick={() => {
+                setSection(id);
+                setSidebarOpen(false);
+              }}
               className={`nav-item ${section === id ? "active" : ""}`}
             >
               <span className="nav-icon">{icon}</span>
@@ -124,7 +134,7 @@ export default function AdminDashboard({
               )}
             </button>
           ))}
-          <Link href="/dashboard" className="nav-item">
+          <Link href="/dashboard" className="nav-item" onClick={() => setSidebarOpen(false)}>
             <span className="nav-icon">↩</span>Borrower view
           </Link>
         </div>
@@ -147,6 +157,15 @@ export default function AdminDashboard({
       </aside>
       <div className="workspace">
         <header className="workspace-top">
+          <button
+            className="sidebar-toggle"
+            aria-label={sidebarOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={sidebarOpen}
+            aria-controls="admin-sidebar"
+            onClick={() => setSidebarOpen((open) => !open)}
+          >
+            <span aria-hidden="true">{sidebarOpen ? "×" : "☰"}</span>
+          </button>
           <div className="crumb">
             Admin console&nbsp; / &nbsp;<b>{title}</b>
           </div>
@@ -662,7 +681,7 @@ function LoanReview({
   busy: boolean;
 }) {
   return (
-    <div className="activity-row">
+    <div className="activity-row loan-review-row">
       <span className="activity-icon">↗</span>
       <span className="activity-copy">
         <b>

@@ -1250,6 +1250,10 @@ button {
 .mobile-nav {
   display: none;
 }
+.sidebar-toggle,
+.sidebar-backdrop {
+  display: none;
+}
 @media (max-width: 1000px) {
   .hero {
     gap: 20px;
@@ -1431,52 +1435,172 @@ button {
   }
   .sidebar {
     position: fixed;
-    inset: auto 0 0;
-    width: 100%;
-    height: 64px;
-    padding: 5px 7px calc(5px + env(safe-area-inset-bottom));
-    border-right: 0;
-    border-top: 1px solid #e6ebe4;
-    flex-direction: row;
-    justify-content: center;
+    inset: 0 auto 0 0;
+    width: min(84vw, 300px);
+    height: 100dvh;
+    padding: calc(20px + env(safe-area-inset-top)) 15px calc(18px + env(safe-area-inset-bottom));
+    border-right: 1px solid #e6ebe4;
+    border-top: 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateX(-105%);
+    transition: transform 220ms ease;
+    z-index: 31;
+    visibility: hidden;
   }
-  .sidebar > .brand,
-  .sidebar > .workspace-label,
-  .sidebar-help,
-  .profile-mini,
-  .nav-bottom {
-    display: none;
+  .app-shell.sidebar-open .sidebar {
+    transform: translateX(0);
+    visibility: visible;
+  }
+  .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    background: rgb(18 37 31 / 48%);
+  }
+  .app-shell.sidebar-open .sidebar-backdrop {
+    display: block;
+  }
+  .sidebar-toggle {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #e3e9df;
+    border-radius: 8px;
+    background: #fff;
+    color: #315942;
+    font-size: 21px;
+    line-height: 1;
+  }
+  .sidebar > .brand {
+    display: flex;
+    padding: 0 10px 20px;
+  }
+  .sidebar > .workspace-label {
+    display: block;
   }
   .sidebar .nav-list {
+    display: grid;
+    flex: 0 0 auto;
     width: 100%;
-    display: flex;
-    justify-content: space-around;
-    gap: 0;
+    gap: 5px;
+    overflow: visible;
   }
-  .nav-item {
-    width: auto;
-    min-width: 47px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    text-align: center;
-    padding: 6px 3px;
-    font-size: 12px;
+  .sidebar .nav-item {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    flex: initial;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 11px 12px;
+    text-align: left;
+    font-size: 14px;
   }
-  .nav-icon {
-    font-size: 15px;
+  .sidebar .nav-icon {
+    width: 20px;
+    flex: 0 0 20px;
+    font-size: 17px;
+  }
+  .sidebar .nav-bottom {
+    display: block;
+    margin-top: auto;
+    padding-top: 18px;
+  }
+  .sidebar-help,
+  .profile-mini {
+    display: block;
+  }
+  .profile-mini {
+    display: flex;
   }
   .workspace {
     width: 100%;
     margin: 0;
-    padding-bottom: 65px;
+    padding-bottom: 0;
   }
   .workspace-top {
-    height: 55px;
-    padding: 0 18px;
+    min-height: 64px;
+    height: auto;
+    padding: 9px 15px;
+    justify-content: flex-start;
+    gap: 11px;
+  }
+  .crumb {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .top-user {
+    flex: 0 0 auto;
+    margin-left: auto;
+    gap: 8px;
   }
   .workspace-content {
-    padding: 21px 16px 28px;
+    padding: 21px 15px 32px;
+  }
+  .page-title-row {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .page-title-row > .button-green,
+  .page-title-row > div + .button-green {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+  }
+  .button-green,
+  .button-outline {
+    min-height: 44px;
+    padding: 10px 13px;
+    font-size: 14px;
+  }
+  .panel-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .panel-head button,
+  .panel-head a {
+    min-height: 40px;
+    padding: 8px 0;
+    font-size: 13px;
+  }
+  .admin-actions {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+  .admin-actions button {
+    min-height: 42px;
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+  .form-panel form > .button-green {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+  }
+  .loan-review-row {
+    grid-template-columns: 30px minmax(0, 1fr);
+    align-items: start;
+  }
+  .loan-review-row .activity-copy,
+  .loan-review-row .admin-actions {
+    grid-column: 2;
   }
   .workspace-top .greeting {
     display: none;
@@ -1506,6 +1630,9 @@ button {
   }
   .welcome-card {
     padding: 17px;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
   }
   .welcome-card h2 {
     font-size: 15px;
@@ -1515,8 +1642,29 @@ button {
     line-height: 1.6;
   }
   .welcome-card .button {
-    font-size: 12px;
-    padding: 9px;
+    font-size: 14px;
+    min-height: 44px;
+    justify-content: center;
+    padding: 11px 12px;
+  }
+  .stat-card {
+    min-width: 0;
+  }
+  .stat-top {
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+  }
+  .stat-bottom {
+    line-height: 1.45;
+  }
+  .content-grid,
+  .dash-columns {
+    min-width: 0;
+  }
+  .activity-copy {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .panel {
     padding: 15px;
