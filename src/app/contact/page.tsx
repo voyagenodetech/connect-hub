@@ -32,33 +32,38 @@ const contactDetails = [
 export default function ContactPage() {
   return (
     <main className="landing">
-      <nav className="topbar wrap">
-        <Link className="brand" href="/">
-          <span className="brand-mark">c</span> Connect Hub
-        </Link>
-        <div className="top-links">
-          <Link href="/#how-it-works">How it works</Link>
-          <Link href="/#rates">Rates</Link>
-          <Link href="/#trust">Security</Link>
-          <Link href="/contact" aria-current="page">
-            Contact
+      <header className="hero-shell contact-hero">
+        <nav className="topbar topbar-dark wrap">
+          <Link className="brand" href="/">
+            <span className="brand-mark">c</span> Connect Hub
           </Link>
-        </div>
-        <Link className="button button-dark button-small" href="/">
-          Back to home
-        </Link>
-      </nav>
+          <div className="top-links">
+            <Link href="/#features">Features</Link>
+            <Link href="/#how-it-works">How it works</Link>
+            <Link href="/#rates">Rates</Link>
+            <Link href="/#trust">Security</Link>
+            <Link href="/contact" aria-current="page">
+              Contact
+            </Link>
+          </div>
+          <Link className="button button-lime button-small" href="/">
+            Back to home
+          </Link>
+        </nav>
 
-      <section className="wrap contact-section">
         <div className="contact-intro">
-          <div className="section-kicker">WE’RE HERE TO HELP</div>
+          <div className="eyebrow">
+            <span className="live-dot" /> We’re here to help
+          </div>
           <h1>Contact our team</h1>
           <p>
             Have a question about your account or an application? Reach out and
             we’ll point you in the right direction.
           </p>
         </div>
+      </header>
 
+      <section className="wrap contact-section">
         <div className="contact-grid">
           {contactDetails.map((detail) => (
             <article className="contact-card" key={detail.label}>
@@ -77,10 +82,6 @@ export default function ContactPage() {
             </article>
           ))}
         </div>
-        <p className="contact-placeholder">
-          Phone and email above are placeholders. Replace them with your
-          verified company contact details before launch.
-        </p>
         <Link className="contact-back" href="/">
           ← Return to Connect Hub
         </Link>

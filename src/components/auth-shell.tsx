@@ -1,0 +1,89 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+/** Pass this to <SignIn appearance={authAppearance} /> and <SignUp ... /> */
+export const authAppearance = {
+  variables: {
+    colorPrimary: "#0a2820",
+    colorText: "#0a1f1a",
+    colorTextSecondary: "#667872",
+    colorBackground: "#ffffff",
+    colorInputBackground: "#f3f6f0",
+    borderRadius: "14px",
+    fontFamily: '"Plus Jakarta Sans", system-ui, sans-serif',
+  },
+  elements: {
+    card: {
+      boxShadow: "0 30px 70px rgba(10, 40, 32, 0.12)",
+      borderRadius: "28px",
+      border: "none",
+    },
+    formButtonPrimary: {
+      background: "#0a2820",
+      borderRadius: "999px",
+      fontWeight: 700,
+      textTransform: "none",
+      "&:hover, &:focus, &:active": { background: "#14493a" },
+    },
+    formFieldInput: { borderRadius: "14px", border: "1.5px solid transparent" },
+    socialButtonsBlockButton: { borderRadius: "14px" },
+    footerActionLink: { color: "#2f7a5c", fontWeight: 700 },
+  },
+};
+
+export function AuthShell({
+  title,
+  intro,
+  children,
+}: {
+  title: string;
+  intro: string;
+  children: ReactNode;
+}) {
+  return (
+    <main className="auth-split">
+      <aside className="auth-aside">
+        <Link className="brand" href="/">
+          <span className="brand-mark">c</span> Connect Hub
+        </Link>
+
+        <div className="auth-pitch">
+          <h1>{title}</h1>
+          <p>{intro}</p>
+          <div className="auth-points">
+            <span>
+              <b>✓</b>Your crypto stays in your wallet
+            </span>
+            <span>
+              <b>✓</b>Clear terms before you commit
+            </span>
+            <span>
+              <b>✓</b>A real person when you need one
+            </span>
+          </div>
+        </div>
+
+        <div className="auth-card" aria-hidden="true">
+          <div className="fc-label">Borrow up to</div>
+          <div className="big-amount">
+            $24,000<span>.00</span>
+          </div>
+          <div className="auth-card-row">
+            <span>From</span>
+            <span>8.9% APR</span>
+          </div>
+          <div className="auth-card-row">
+            <span>Collateral</span>
+            <span>₿ stays yours</span>
+          </div>
+        </div>
+
+        <div className="auth-foot">
+          © 2026 Connect Hub Financial. A concept platform.
+        </div>
+      </aside>
+
+      <section className="auth-main">{children}</section>
+    </main>
+  );
+}

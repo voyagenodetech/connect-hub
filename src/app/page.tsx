@@ -24,177 +24,209 @@ export default async function Home() {
   }
   return (
     <main className="landing">
-      <nav className="topbar wrap">
-        <Link className="brand" href="/">
-          <span className="brand-mark">c</span> Connect Hub
-        </Link>
-        <div className="top-links">
-          <a href="#how-it-works">How it works</a>
-          <a href="#rates">Rates</a>
-          <a href="#trust">Security</a>
-          <Link href="/contact">Contact</Link>
-        </div>
-        <div className="top-actions">
-          <Suspense
-            fallback={
-              <span className="button button-dark button-small">
-                Get started
-              </span>
-            }
-          >
-            <Show when="signed-out">
-              <SignInButton>
-                <button className="text-button">Log in</button>
-              </SignInButton>
-              <SignUpButton>
-                <button className="button button-dark button-small">
-                  Get started <Arrow />
-                </button>
-              </SignUpButton>
-            </Show>
-            <Show when="signed-in">
-              <Link
-                className="button button-dark button-small"
-                href="/dashboard"
-              >
-                My dashboard <Arrow />
-              </Link>
-              <UserButton />
-            </Show>
-          </Suspense>
-        </div>
-      </nav>
-      <section className="hero wrap">
-        <div className="hero-copy">
-          <div className="eyebrow">
-            <span className="live-dot" /> A clearer way to borrow
+      {/* ───────── Hero ───────── */}
+      <header className="hero-shell">
+        <nav className="topbar topbar-dark wrap">
+          <Link className="brand" href="/">
+            <span className="brand-mark">c</span> Connect Hub
+          </Link>
+          <div className="top-links">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#rates">Rates</a>
+            <a href="#trust">Security</a>
+            <Link href="/contact">Contact</Link>
           </div>
-          <h1>
-            Your crypto stays yours.
-            <br />
-            <em>Your plans move forward.</em>
-          </h1>
-          <p className="hero-lede">
-            Get a loan backed by your digital assets. No need to sell what you
-            believe in. Clear terms, thoughtful support, and funds sent straight
-            to your wallet.
-          </p>
-          <div className="hero-actions">
+          <div className="top-actions">
             <Suspense
               fallback={
-                <span className="button button-dark">
-                  Explore your options ↗
+                <span className="button button-lime button-small">
+                  Get started
                 </span>
               }
             >
               <Show when="signed-out">
+                <SignInButton>
+                  <button className="text-button">Log in</button>
+                </SignInButton>
                 <SignUpButton>
-                  <button className="button button-dark">
-                    Explore your options <Arrow />
+                  <button className="button button-lime button-small">
+                    Get started <Arrow />
                   </button>
                 </SignUpButton>
               </Show>
               <Show when="signed-in">
-                <Link className="button button-dark" href="/dashboard">
-                  Explore your options <Arrow />
+                <Link
+                  className="button button-lime button-small"
+                  href="/dashboard"
+                >
+                  My dashboard <Arrow />
                 </Link>
+                <UserButton />
               </Show>
             </Suspense>
-            <a className="quiet-link" href="#how-it-works">
-              How it works <span>↓</span>
-            </a>
           </div>
-          <div className="hero-proof">
-            <div className="avatar-stack">
-              <i>J</i>
-              <i>M</i>
-              <i>A</i>
+        </nav>
+
+        <section className="hero wrap">
+          <div className="hero-copy">
+            <div className="eyebrow">
+              <span className="live-dot" /> A clearer way to borrow
             </div>
-            <span>
-              <b>Built around trust</b>
-              <br />
-              Clear terms from day one
-            </span>
-            <span className="proof-divider" />
-            <span className="proof-lock">
-              ◈ &nbsp; Non-custodial collateral
-            </span>
-          </div>
-        </div>
-        <div className="hero-art">
-          <div className="art-glow" />
-          <div className="rate-card">
-            <div className="rate-head">
-              <span>YOUR LOAN SNAPSHOT</span>
-              <span className="mini-pill">BTC · USD</span>
+            <h1>Your crypto stays yours. Your plans move forward.</h1>
+            <p className="hero-lede">
+              Get a loan backed by your digital assets. No need to sell what you
+              believe in. Clear terms, thoughtful support, and funds sent
+              straight to your wallet.
+            </p>
+            <div className="hero-actions">
+              <Suspense
+                fallback={
+                  <span className="button button-lime">
+                    Explore your options ↗
+                  </span>
+                }
+              >
+                <Show when="signed-out">
+                  <SignUpButton>
+                    <button className="button button-lime">
+                      Explore your options <Arrow />
+                    </button>
+                  </SignUpButton>
+                </Show>
+                <Show when="signed-in">
+                  <Link className="button button-lime" href="/dashboard">
+                    Explore your options <Arrow />
+                  </Link>
+                </Show>
+              </Suspense>
+              <a className="quiet-link" href="#how-it-works">
+                How it works <span>↓</span>
+              </a>
             </div>
-            <p className="muted">Borrow up to</p>
-            <div className="big-amount">
-              $24,000<span>.00</span>
-            </div>
-            <div className="amount-rule" />
-            <div className="rate-row">
-              <span>From</span>
-              <b>
-                8.9% <small>APR</small>
-              </b>
-            </div>
-            <div className="rate-row">
-              <span>Funds in</span>
-              <b>As soon as approved</b>
-            </div>
-            <div className="collateral">
-              <div className="coin">₿</div>
-              <div>
-                <b>Bitcoin stays in your wallet</b>
-                <span>Your keys. Your control.</span>
+            <div className="hero-proof">
+              <div className="avatar-stack">
+                <i>J</i>
+                <i>M</i>
+                <i>A</i>
               </div>
-              <span className="check">✓</span>
-            </div>
-            <div className="chart-bars">
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className="chart-caption">
-              <span>YOUR ASSETS, STILL YOURS</span>
-              <span>01 — 24</span>
+              <span>
+                <b>Built around trust</b>
+                <br />
+                Clear terms from day one
+              </span>
+              <span className="proof-divider" />
+              <span className="proof-lock">
+                ◈ &nbsp; Non-custodial collateral
+              </span>
             </div>
           </div>
-          <span className="float-note note-top">
-            ✳ &nbsp; No sell-off needed
-          </span>
-          <span className="float-note note-bottom">
-            <b>✓</b> &nbsp; Clear terms, always
-          </span>
-          <div className="art-orbit orbit-one" />
-          <div className="art-orbit orbit-two" />
-        </div>
-      </section>
+
+          {/* Phone + floating cards */}
+          <div className="stage" aria-hidden="true">
+            <div className="stage-glow" />
+
+            <div className="float-card fc-1">
+              <span className="fc-glyph">₿</span>
+              <div>
+                <div className="fc-big">Stays in your wallet</div>
+                <div className="fc-label">Your keys. Your control.</div>
+              </div>
+            </div>
+            <div className="float-card fc-2">
+              <span className="fc-glyph">%</span>
+              <div>
+                <div className="fc-big">8.9%</div>
+                <div className="fc-label">APR, from</div>
+              </div>
+            </div>
+
+            <div className="phone">
+              <div className="phone-notch" />
+              <div className="phone-screen">
+                <div className="ph-top">
+                  <span className="ph-brand">
+                    <span className="brand-mark">c</span> Connect Hub
+                  </span>
+                  <span className="ph-avatar">J</span>
+                </div>
+                <div className="ph-balance">
+                  <div className="ph-balance-head">
+                    <span>Your loan snapshot</span>
+                    <span className="mini-pill">BTC · USD</span>
+                  </div>
+                  <div className="ph-balance-label">Borrow up to</div>
+                  <div className="big-amount">
+                    $24,000<span>.00</span>
+                  </div>
+                </div>
+                <div className="ph-actions">
+                  <span>
+                    <i>＋</i>Apply
+                  </span>
+                  <span>
+                    <i>◉</i>Verify
+                  </span>
+                  <span>
+                    <i>↗</i>Track
+                  </span>
+                  <span>
+                    <i>⇧</i>Withdraw
+                  </span>
+                </div>
+                <div className="ph-card">
+                  <div className="rate-row">
+                    <span>From</span>
+                    <b>
+                      8.9% <small>APR</small>
+                    </b>
+                  </div>
+                  <div className="rate-row">
+                    <span>Funds in</span>
+                    <b>As soon as approved</b>
+                  </div>
+                </div>
+                <div className="collateral">
+                  <div className="coin">₿</div>
+                  <div>
+                    <b>Bitcoin stays in your wallet</b>
+                    <span>Your keys. Your control.</span>
+                  </div>
+                  <span className="check">✓</span>
+                </div>
+                <div className="chart-bars">
+                  {Array.from({ length: 24 }).map((_, i) => (
+                    <i key={i} />
+                  ))}
+                </div>
+                <div className="chart-caption">
+                  <span>Your assets, still yours</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="float-card fc-3">
+              <span className="fc-glyph">$</span>
+              <div>
+                <div className="fc-big">$500 – $100,000</div>
+                <div className="fc-label">Flexible loan amounts</div>
+              </div>
+            </div>
+            <div className="float-card fc-4">
+              <span className="fc-glyph">◷</span>
+              <div>
+                <div className="fc-big">3 – 24 months</div>
+                <div className="fc-label">Repayment terms</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </header>
+
+      {/* ───────── Trust strip ───────── */}
       <section className="trust-strip">
         <div className="wrap trust-inner">
-          <span>BUILT FOR PEOPLE WHO THINK LONG TERM</span>
+          <span>Built for people who think long term</span>
           <div>
             <b>◎</b> Security first
           </div>
@@ -209,11 +241,15 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* ───────── News ───────── */}
       {updates.length > 0 && (
         <section className="news-section wrap">
-          <div className="section-kicker">FROM Connect Hub</div>
           <div className="news-heading">
-            <h2>Notes & updates</h2>
+            <div>
+              <div className="section-kicker">From Connect Hub</div>
+              <h2>Notes &amp; updates</h2>
+            </div>
             <span>Helpful news from our team</span>
           </div>
           <div className="news-grid">
@@ -233,28 +269,183 @@ export default async function Home() {
           </div>
         </section>
       )}
+
+      {/* ───────── Core features (CSS-only tabs) ───────── */}
+      <section className="features wrap" id="features">
+        <div className="center-heading">
+          <h2>Core features that power your plans</h2>
+          <p>
+            Stay in control with tools that are clear, secure, and built around
+            how you actually borrow.
+          </p>
+        </div>
+
+        <div className="ftabs">
+          <input type="radio" name="ftab" id="ft1" defaultChecked />
+          <input type="radio" name="ftab" id="ft2" />
+          <input type="radio" name="ftab" id="ft3" />
+          <input type="radio" name="ftab" id="ft4" />
+
+          <div className="ftab-list" role="tablist">
+            <label htmlFor="ft1">Security first</label>
+            <label htmlFor="ft2">Clear repayment</label>
+            <label htmlFor="ft3">No hidden fees</label>
+            <label htmlFor="ft4">Human support</label>
+          </div>
+
+          <div className="ftab-panels">
+            {/* 1 */}
+            <div className="ftab-panel fp1">
+              <div className="fp-copy">
+                <div className="fp-kicker">Non-custodial collateral</div>
+                <h3>A loan that doesn’t ask you to sell.</h3>
+                <p>
+                  Your collateral details stay with you. Identity checks protect
+                  everyone, and we will never ask for your wallet recovery
+                  phrase.
+                </p>
+                <Link className="button button-dark" href="/dashboard">
+                  Explore your options <Arrow />
+                </Link>
+              </div>
+              <div className="fp-visual v-lime">
+                <div className="mock">
+                  <div className="mock-head">Collateral</div>
+                  <div className="collateral">
+                    <div className="coin">₿</div>
+                    <div>
+                      <b>Bitcoin stays in your wallet</b>
+                      <span>Your keys. Your control.</span>
+                    </div>
+                    <span className="check">✓</span>
+                  </div>
+                  <div className="mock-row">
+                    <span>Recovery phrase</span>
+                    <b>Never requested</b>
+                  </div>
+                  <div className="mock-row">
+                    <span>Identity review</span>
+                    <b>Protects everyone</b>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {/* 2 */}
+            <div className="ftab-panel fp2">
+              <div className="fp-copy">
+                <div className="fp-kicker">Repayment you can plan around</div>
+                <h3>Choose a term that feels right.</h3>
+                <p>
+                  Pick an amount and a repayment term from 3 to 24 months. Final
+                  terms are shown before you commit, and you can track every
+                  step from your dashboard.
+                </p>
+                <Link className="button button-dark" href="/dashboard">
+                  See your options <Arrow />
+                </Link>
+              </div>
+              <div className="fp-visual v-mint">
+                <div className="mock">
+                  <div className="mock-head">Repayment</div>
+                  <div className="mock-row">
+                    <span>Terms</span>
+                    <b>3 – 24 months</b>
+                  </div>
+                  <div className="mock-row">
+                    <span>Early repayment</span>
+                    <b>Always fee-free</b>
+                  </div>
+                  <div className="progress-line">
+                    <i />
+                  </div>
+                  <div className="progress-label">
+                    <span>Application</span>
+                    <span>Repaid</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {/* 3 */}
+            <div className="ftab-panel fp3">
+              <div className="fp-copy">
+                <div className="fp-kicker">Straightforward from the start</div>
+                <h3>Know the numbers. Keep your options.</h3>
+                <p>
+                  Your rate depends on your loan amount, term, and collateral.
+                  We show you the full picture before you decide.
+                </p>
+                <a className="button button-dark" href="#rates">
+                  See the rates <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+              <div className="fp-visual v-blue">
+                <div className="mock">
+                  <div className="mock-head">Your offer</div>
+                  <div className="mock-row">
+                    <span>Loan amounts</span>
+                    <b>$500 – $100,000</b>
+                  </div>
+                  <div className="mock-row">
+                    <span>Rates from</span>
+                    <b>8.9% APR</b>
+                  </div>
+                  <div className="mock-row">
+                    <span>Hidden fees</span>
+                    <b>None</b>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {/* 4 */}
+            <div className="ftab-panel fp4">
+              <div className="fp-copy">
+                <div className="fp-kicker">Support that answers</div>
+                <h3>A real person when you need one.</h3>
+                <p>
+                  We believe financial tools should feel understandable. Track
+                  every step in one place, and always know how to reach us.
+                </p>
+                <Link className="button button-dark" href="/contact">
+                  Contact us <Arrow />
+                </Link>
+              </div>
+              <div className="fp-visual v-yellow">
+                <div className="mock">
+                  <div className="mock-head">Support</div>
+                  <div className="bubble bubble-in">
+                    Hi, I have a question about my application.
+                  </div>
+                  <div className="bubble bubble-out">
+                    Of course. Here’s where you stand and what comes next.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── How it works ───────── */}
       <section className="how-section wrap" id="how-it-works">
-        <div className="section-kicker">SIMPLE BY DESIGN</div>
         <div className="section-heading">
-          <h2>
-            A little liquidity.
-            <br />
-            <em>A lot more breathing room.</em>
-          </h2>
+          <div>
+            <div className="section-kicker">Simple by design</div>
+            <h2>A little liquidity. A lot more breathing room.</h2>
+          </div>
           <p>
             From your first application to your final repayment, you’ll know
             where you stand and what comes next.
           </p>
         </div>
         <div className="steps-grid">
-          <article>
+          <article className="s-lime">
             <span className="step-no">01</span>
             <div className="step-icon">⌕</div>
             <h3>Find your fit</h3>
             <p>Choose an amount and repayment term that feels right for you.</p>
             <span className="step-foot">No credit check to explore</span>
           </article>
-          <article>
+          <article className="s-mint">
             <span className="step-no">02</span>
             <div className="step-icon">◈</div>
             <h3>Apply with confidence</h3>
@@ -264,7 +455,7 @@ export default async function Home() {
             </p>
             <span className="step-foot">Your info stays protected</span>
           </article>
-          <article>
+          <article className="s-blue">
             <span className="step-no">03</span>
             <div className="step-icon">↗</div>
             <h3>Move at your pace</h3>
@@ -276,27 +467,25 @@ export default async function Home() {
           </article>
         </div>
       </section>
+
+      {/* ───────── Rates ───────── */}
       <section className="rates-section" id="rates">
         <div className="wrap rates-inner">
           <div>
-            <div className="section-kicker">STRAIGHTFORWARD FROM THE START</div>
-            <h2>
-              Know the numbers.
-              <br />
-              <em>Keep your options.</em>
-            </h2>
+            <div className="section-kicker">Straightforward from the start</div>
+            <h2>Know the numbers. Keep your options.</h2>
             <p>
               Your rate depends on your loan amount, term, and collateral. We’ll
               show you the full picture before you decide.
             </p>
-            <Link className="button button-light" href="/dashboard">
+            <Link className="button button-lime" href="/dashboard">
               See your options <Arrow />
             </Link>
           </div>
           <div className="rate-table">
             <div>
               <span>Flexible loan amounts</span>
-              <b>$500 — $100,000</b>
+              <b>$100,000</b>
             </div>
             <div>
               <span>Rates from</span>
@@ -317,29 +506,34 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      <section className="trust-section wrap" id="trust">
-        <div className="trust-stamp">
-          c<span>Connect Hub</span>
-        </div>
-        <div>
-          <div className="section-kicker">YOUR TRUST IS THE WHOLE POINT</div>
-          <h2>
-            Built for clarity.
-            <br />
-            <em>Designed with care.</em>
-          </h2>
-          <p>
-            We believe financial tools should feel understandable. You’ll see
-            your terms before you commit, track every step in one place, and
-            always know how to reach us.
-          </p>
-          <div className="trust-points">
-            <span>✓ &nbsp; Clear, upfront terms</span>
-            <span>✓ &nbsp; Identity checks that protect everyone</span>
-            <span>✓ &nbsp; A real person when you need one</span>
+
+      {/* ───────── Trust ───────── */}
+      <section className="trust-wrap wrap" id="trust">
+        <div className="trust-section">
+          <div className="trust-stamp">
+            c<span>Connect Hub</span>
+          </div>
+          <div>
+            <div className="section-kicker">Your trust is the whole point</div>
+            <h2>Built for clarity. Designed with care.</h2>
+            <p>
+              We believe financial tools should feel understandable. You’ll see
+              your terms before you commit, track every step in one place, and
+              always know how to reach us.
+            </p>
+            <div className="trust-points">
+              <span>✓ &nbsp; Clear, upfront terms</span>
+              <span>✓ &nbsp; Identity checks that protect everyone</span>
+              <span>✓ &nbsp; A real person when you need one</span>
+            </div>
+            <Link className="button button-dark" href="/dashboard">
+              Get started <Arrow />
+            </Link>
           </div>
         </div>
       </section>
+
+      {/* ───────── Footer ───────── */}
       <footer className="footer">
         <div className="wrap footer-inner">
           <Link className="brand" href="/">
