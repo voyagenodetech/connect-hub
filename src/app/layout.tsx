@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 
-const themeScript = `(function(){try{var t=localStorage.getItem("ch-theme");if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})()`;
+const themeScript = `(function(){try{var t=localStorage.getItem("ch-theme")||"light";document.documentElement.dataset.theme=t}catch(e){}})()`;
 
 export const metadata: Metadata = {
   title: "Connect Hub — Crypto-backed lending, made clear",

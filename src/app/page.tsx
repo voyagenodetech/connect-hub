@@ -5,6 +5,7 @@ import { getPrisma, type NewsRecord } from "@/lib/db";
 import ThemeToggle from "@/components/theme-toggle";
 import { PriceTicker } from "@/components/price-ticker";
 import LoanCalculator from "@/components/loan-calculator";
+import LandingNav from "@/components/landing-nav";
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
 
@@ -29,48 +30,7 @@ export default async function Home() {
     <main className="landing">
       {/* ───────── Hero ───────── */}
       <header className="hero-shell">
-        <nav className="topbar topbar-dark wrap">
-          <Link className="brand" href="/">
-            <span className="brand-mark">c</span> Connect Hub
-          </Link>
-          <div className="top-links">
-            <a href="#features">Features</a>
-            <a href="#how-it-works">How it works</a>
-            <a href="#rates">Rates</a>
-            <a href="#trust">Security</a>
-            <Link href="/contact">Contact</Link>
-          </div>
-          <div className="top-actions">
-            <ThemeToggle />
-            <Suspense
-              fallback={
-                <span className="button button-lime button-small">
-                  Get started
-                </span>
-              }
-            >
-              <Show when="signed-out">
-                <SignInButton>
-                  <button className="text-button">Log in</button>
-                </SignInButton>
-                <SignUpButton>
-                  <button className="button button-lime button-small">
-                    Get started <Arrow />
-                  </button>
-                </SignUpButton>
-              </Show>
-              <Show when="signed-in">
-                <Link
-                  className="button button-lime button-small"
-                  href="/dashboard"
-                >
-                  My dashboard <Arrow />
-                </Link>
-                <UserButton />
-              </Show>
-            </Suspense>
-          </div>
-        </nav>
+        <LandingNav />
 
         <section className="hero wrap">
           <div className="hero-copy">

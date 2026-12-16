@@ -7,7 +7,7 @@ export default function Page() {
       title="Your plans, moving forward."
       intro="Create your account to explore a loan backed by your digital assets. No need to sell what you believe in."
     >
-      <SignUp appearance={authAppearance} />
+      <SignUp appearance={authAppearance} forceRedirectUrl="/dashboard" />
     </AuthShell>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ThemeToggle from "@/components/theme-toggle";
+import LandingNav from "@/components/landing-nav";
 
 export const metadata: Metadata = {
   title: "Contact Connect Hub",
@@ -34,26 +35,7 @@ export default function ContactPage() {
   return (
     <main className="landing">
       <header className="hero-shell contact-hero">
-        <nav className="topbar topbar-dark wrap">
-          <Link className="brand" href="/">
-            <span className="brand-mark">c</span> Connect Hub
-          </Link>
-          <div className="top-links">
-            <Link href="/#features">Features</Link>
-            <Link href="/#how-it-works">How it works</Link>
-            <Link href="/#rates">Rates</Link>
-            <Link href="/#trust">Security</Link>
-            <Link href="/contact" aria-current="page">
-              Contact
-            </Link>
-          </div>
-          <div className="top-actions">
-            <ThemeToggle />
-            <Link className="button button-lime button-small" href="/">
-              Back to home
-            </Link>
-          </div>
-        </nav>
+        <LandingNav />
 
         <div className="contact-intro">
           <div className="eyebrow">

@@ -8,8 +8,10 @@ export const authAppearance = {
     colorPrimary: "#6366f1",
     colorText: "#101322",
     colorTextSecondary: "#626a85",
+    colorTextOnPrimaryBackground: "#ffffff",
     colorBackground: "#ffffff",
     colorInputBackground: "#ffffff",
+    colorInputText: "#101322",
     borderRadius: "14px",
     fontFamily: '"Inter", system-ui, sans-serif',
   },
@@ -44,9 +46,13 @@ export function AuthShell({
   return (
     <main className="auth-split">
       <aside className="auth-aside">
-        <Link className="brand" href="/">
-          <span className="brand-mark">c</span> Connect Hub
-        </Link>
+        {/* Header row: brand + theme toggle (visible on mobile too) */}
+        <div className="auth-bar">
+          <Link className="brand" href="/">
+            <span className="brand-mark">c</span> Connect Hub
+          </Link>
+          <ThemeToggle />
+        </div>
 
         <div className="auth-pitch">
           <h1>{title}</h1>
@@ -84,10 +90,7 @@ export function AuthShell({
         </div>
       </aside>
 
-      <section className="auth-main">
-        <ThemeToggle className="auth-theme" />
-        {children}
-      </section>
+      <section className="auth-main">{children}</section>
     </main>
   );
 }

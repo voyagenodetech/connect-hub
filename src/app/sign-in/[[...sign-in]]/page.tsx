@@ -7,7 +7,7 @@ export default function Page() {
       title="Welcome back."
       intro="Pick up where you left off. Track your applications, review your terms, and manage withdrawals in one place."
     >
-      <SignIn appearance={authAppearance} />
+      <SignIn appearance={authAppearance} forceRedirectUrl="/dashboard" />
     </AuthShell>
   );
 }

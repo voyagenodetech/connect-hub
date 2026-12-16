@@ -3946,3 +3946,256 @@ a.contact-value:hover,
 [data-theme="dark"] .quick-card:hover {
   background: var(--primary);
 }
+
+/* ═════════ Append to the VERY END of globals.css (after palette-loanprox.css) ═════════ */
+
+/* 2) Hero + auth side panel look identical in light and dark mode.
+      They always use the light token values, so nothing inside them flips. */
+.hero-shell,
+.auth-aside {
+  --ink: #101322;
+  --muted: #626a85;
+  --paper: #f6f7fd;
+  --line: #e6e8f3;
+  --p-lime: #eef0ff;
+  --p-mint: #dcf7ee;
+  --p-blue: #daf3fb;
+  --p-yellow: #fdf0d2;
+}
+.hero-shell .theme-toggle,
+.auth-aside .theme-toggle,
+[data-theme="dark"] .hero-shell .theme-toggle,
+[data-theme="dark"] .auth-aside .theme-toggle {
+  background: #ffffff14;
+  border-color: #ffffff26;
+  color: #fff;
+}
+
+/* 3) Clerk card stays light and readable in dark mode */
+.auth-main {
+  color-scheme: light;
+}
+.auth-main .cl-rootBox,
+.auth-main .cl-cardBox,
+.auth-main .cl-card {
+  color: #101322;
+}
+
+/* 4) Auth header row: brand + toggle, also on mobile */
+.auth-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* 6) Mobile-friendly header: toggle + burger, links move into a sheet */
+.auth-inline {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.button-ghost {
+  background: #ffffff14;
+  color: #fff;
+  border: 1px solid #ffffff2e;
+}
+.nav-burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #ffffff26;
+  background: #ffffff14;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+}
+.nav-sheet {
+  display: none;
+}
+@media (max-width: 960px) {
+  .topbar-dark .top-links,
+  .topbar-dark .auth-inline {
+    display: none;
+  }
+  .topbar-dark .top-actions {
+    gap: 10px;
+  }
+  .nav-burger {
+    display: grid;
+  }
+  .nav-sheet {
+    display: grid;
+    position: absolute;
+    top: calc(100% - 4px);
+    left: 12px;
+    right: 12px;
+    z-index: 30;
+    gap: 2px;
+    padding: 10px;
+    border-radius: 22px;
+    background: #12163f;
+    border: 1px solid #ffffff1f;
+    box-shadow: 0 24px 60px #00000066;
+  }
+  .nav-sheet > a {
+    padding: 14px 16px;
+    border-radius: 14px;
+    color: #d6dcff;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .nav-sheet > a:hover {
+    background: #ffffff12;
+    color: #fff;
+  }
+  .nav-sheet-actions {
+    display: grid;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 14px 6px 6px;
+    border-top: 1px solid #ffffff1f;
+  }
+  .nav-sheet-actions .button {
+    width: 100%;
+    padding: 14px;
+  }
+}
+
+/* ═════════ Append to the VERY END of globals.css (after fixes.css) ═════════
+   Hero now follows the theme:
+   - dark mode  -> the existing dark indigo hero (unchanged)
+   - light mode -> a light lavender hero (below)
+   The phone mockup screen stays light in both, like a real device. */
+
+:root:not([data-theme="dark"]) .hero-shell {
+  color: #101322;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 100%, #6366f12e, transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #f4f5ff 55%, #e9ebff 100%);
+}
+
+/* nav */
+:root:not([data-theme="dark"]) .topbar-dark .brand {
+  color: #101322;
+}
+:root:not([data-theme="dark"]) .topbar-dark .top-links a,
+:root:not([data-theme="dark"]) .topbar-dark .text-button {
+  color: #4b5472;
+}
+:root:not([data-theme="dark"]) .topbar-dark .top-links a:hover,
+:root:not([data-theme="dark"]) .topbar-dark .text-button:hover {
+  color: #4f46e5;
+}
+:root:not([data-theme="dark"]) .hero-shell .theme-toggle,
+:root:not([data-theme="dark"]) .hero-shell .nav-burger {
+  background: #fff;
+  border-color: #e6e8f3;
+  color: #101322;
+}
+
+/* hero copy */
+:root:not([data-theme="dark"]) .hero .eyebrow {
+  background: #eef0ff;
+  border-color: #dfe3ff;
+  color: #4338ca;
+}
+:root:not([data-theme="dark"]) .hero .live-dot {
+  background: #6366f1;
+  box-shadow: 0 0 0 4px #6366f12e;
+}
+:root:not([data-theme="dark"]) .hero h1 {
+  color: #1b1f5e;
+}
+:root:not([data-theme="dark"]) .hero-lede {
+  color: #4b5472;
+}
+:root:not([data-theme="dark"]) .hero .quiet-link {
+  color: #3730a3;
+}
+:root:not([data-theme="dark"]) .hero-proof {
+  color: #626a85;
+}
+:root:not([data-theme="dark"]) .hero-proof b {
+  color: #101322;
+}
+:root:not([data-theme="dark"]) .proof-divider {
+  background: #d9dcef;
+}
+:root:not([data-theme="dark"]) .proof-lock {
+  color: #4f46e5;
+}
+:root:not([data-theme="dark"]) .avatar-stack i {
+  border-color: #fff;
+}
+
+/* stage */
+:root:not([data-theme="dark"]) .stage-glow {
+  background: radial-gradient(closest-side, #6366f12e, transparent);
+}
+:root:not([data-theme="dark"]) .phone {
+  box-shadow:
+    0 0 0 1px #0000001a,
+    0 30px 80px #4f46e538;
+}
+:root:not([data-theme="dark"]) .float-card {
+  box-shadow: 0 20px 50px #4f46e52e;
+}
+
+/* live price bar */
+:root:not([data-theme="dark"]) .ticker-bar {
+  background: #ffffffb3;
+  border-top-color: #e6e8f3;
+}
+:root:not([data-theme="dark"]) .ticker-inner {
+  color: #4b5472;
+}
+:root:not([data-theme="dark"]) .tick b {
+  color: #101322;
+}
+:root:not([data-theme="dark"]) .ticker-live {
+  color: #4f46e5;
+}
+:root:not([data-theme="dark"]) .ticker-live i {
+  background: #6366f1;
+  box-shadow: 0 0 0 4px #6366f12e;
+}
+:root:not([data-theme="dark"]) .tick .up {
+  color: #059669;
+}
+:root:not([data-theme="dark"]) .tick .down {
+  color: #e11d48;
+}
+
+/* mobile menu sheet */
+:root:not([data-theme="dark"]) .nav-sheet {
+  background: #fff;
+  border-color: #e6e8f3;
+  box-shadow: 0 24px 60px #4f46e52e;
+}
+:root:not([data-theme="dark"]) .nav-sheet > a {
+  color: #3b4468;
+}
+:root:not([data-theme="dark"]) .nav-sheet > a:hover {
+  background: #f1f2ff;
+  color: #4f46e5;
+}
+:root:not([data-theme="dark"]) .nav-sheet-actions {
+  border-top-color: #e6e8f3;
+}
+:root:not([data-theme="dark"]) .nav-sheet .button-ghost {
+  background: #fff;
+  color: #101322;
+  border-color: #d9dcef;
+}
+
+/* contact page hero */
+:root:not([data-theme="dark"]) .contact-hero .contact-intro h1 {
+  color: #1b1f5e;
+}
+:root:not([data-theme="dark"]) .contact-hero .contact-intro p {
+  color: #4b5472;
+}
