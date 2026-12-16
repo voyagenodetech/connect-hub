@@ -242,34 +242,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ───────── News ───────── */}
-      {updates.length > 0 && (
-        <section className="news-section wrap">
-          <div className="news-heading">
-            <div>
-              <div className="section-kicker">From Connect Hub</div>
-              <h2>Notes &amp; updates</h2>
-            </div>
-            <span>Helpful news from our team</span>
-          </div>
-          <div className="news-grid">
-            {updates.map((item) => (
-              <article className="news-card" key={item.id}>
-                <time>
-                  {new Date(item.created_at).toLocaleDateString("en-US", {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                  })}
-                </time>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
       {/* ───────── Core features (CSS-only tabs) ───────── */}
       <section className="features wrap" id="features">
         <div className="center-heading">
@@ -532,6 +504,34 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* ───────── News ───────── */}
+      {updates.length > 0 && (
+        <section className="news-section wrap">
+          <div className="news-heading">
+            <div>
+              <div className="section-kicker">From Connect Hub</div>
+              <h2>Notes &amp; updates</h2>
+            </div>
+            <span>Helpful news from our team</span>
+          </div>
+          <div className="news-grid">
+            {updates.map((item) => (
+              <article className="news-card" key={item.id}>
+                <time>
+                  {new Date(item.created_at).toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </time>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ───────── Footer ───────── */}
       <footer className="footer">
