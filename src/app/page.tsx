@@ -2,6 +2,9 @@ import Link from "next/link";
 import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import { Suspense } from "react";
 import { getPrisma, type NewsRecord } from "@/lib/db";
+import ThemeToggle from "@/components/theme-toggle";
+import { PriceTicker } from "@/components/price-ticker";
+import LoanCalculator from "@/components/loan-calculator";
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
 
@@ -38,6 +41,7 @@ export default async function Home() {
             <Link href="/contact">Contact</Link>
           </div>
           <div className="top-actions">
+            <ThemeToggle />
             <Suspense
               fallback={
                 <span className="button button-lime button-small">
@@ -221,6 +225,8 @@ export default async function Home() {
             </div>
           </div>
         </section>
+
+        <PriceTicker />
       </header>
 
       {/* ───────── Trust strip ───────── */}
@@ -396,6 +402,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      <LoanCalculator />
 
       {/* ───────── How it works ───────── */}
       <section className="how-section wrap" id="how-it-works">
@@ -476,6 +483,59 @@ export default async function Home() {
               collateral value.
             </small>
           </div>
+        </div>
+      </section>
+
+      {/* ───────── FAQ ───────── */}
+      <section className="faq wrap" id="faq">
+        <div className="center-heading">
+          <h2>Questions, answered</h2>
+          <p>The short version of how Connect Hub works.</p>
+        </div>
+        <div className="faq-list">
+          <details>
+            <summary>Do I have to sell my crypto to get a loan?</summary>
+            <p>
+              No. Your loan is backed by your digital assets, and collateral
+              stays non-custodial, so you keep what you believe in while you
+              borrow.
+            </p>
+          </details>
+          <details>
+            <summary>What do I need to apply?</summary>
+            <p>
+              An identity review, your collateral details, and a wallet you
+              control to receive funds. You can follow every step from your
+              dashboard.
+            </p>
+          </details>
+          <details>
+            <summary>Will you ever ask for my recovery phrase?</summary>
+            <p>
+              Never. Your recovery phrase is the key to your wallet. Keep it
+              private, and treat any request for it as a scam.
+            </p>
+          </details>
+          <details>
+            <summary>How much can I borrow, and for how long?</summary>
+            <p>
+              From $500 to $100,000, over 3 to 24 months, with rates starting at
+              8.9% APR. These are illustrative. Final terms depend on
+              eligibility and collateral value, and you see them before you
+              commit.
+            </p>
+          </details>
+          <details>
+            <summary>Is there a fee for repaying early?</summary>
+            <p>No. Early repayment is always fee-free.</p>
+          </details>
+          <details>
+            <summary>Can I talk to a person?</summary>
+            <p>
+              Yes. <Link href="/contact">Contact our team</Link> and we will
+              point you in the right direction.
+            </p>
+          </details>
         </div>
       </section>
 

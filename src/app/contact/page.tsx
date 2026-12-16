@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ThemeToggle from "@/components/theme-toggle";
 
 export const metadata: Metadata = {
   title: "Contact Connect Hub",
@@ -46,9 +47,12 @@ export default function ContactPage() {
               Contact
             </Link>
           </div>
-          <Link className="button button-lime button-small" href="/">
-            Back to home
-          </Link>
+          <div className="top-actions">
+            <ThemeToggle />
+            <Link className="button button-lime button-small" href="/">
+              Back to home
+            </Link>
+          </div>
         </nav>
 
         <div className="contact-intro">

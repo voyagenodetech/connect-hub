@@ -1,33 +1,34 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import ThemeToggle from "@/components/theme-toggle";
 
 /** Pass this to <SignIn appearance={authAppearance} /> and <SignUp ... /> */
 export const authAppearance = {
   variables: {
-    colorPrimary: "#0a2820",
-    colorText: "#0a1f1a",
-    colorTextSecondary: "#667872",
+    colorPrimary: "#6366f1",
+    colorText: "#101322",
+    colorTextSecondary: "#626a85",
     colorBackground: "#ffffff",
-    colorInputBackground: "#f3f6f0",
+    colorInputBackground: "#ffffff",
     borderRadius: "14px",
-    fontFamily: '"Plus Jakarta Sans", system-ui, sans-serif',
+    fontFamily: '"Inter", system-ui, sans-serif',
   },
   elements: {
     card: {
-      boxShadow: "0 30px 70px rgba(10, 40, 32, 0.12)",
+      boxShadow: "0 30px 70px rgba(79, 70, 229, 0.14)",
       borderRadius: "28px",
       border: "none",
     },
     formButtonPrimary: {
-      background: "#0a2820",
+      background: "#6366f1",
       borderRadius: "999px",
       fontWeight: 700,
       textTransform: "none",
-      "&:hover, &:focus, &:active": { background: "#14493a" },
+      "&:hover, &:focus, &:active": { background: "#4f46e5" },
     },
-    formFieldInput: { borderRadius: "14px", border: "1.5px solid transparent" },
+    formFieldInput: { borderRadius: "14px" },
     socialButtonsBlockButton: { borderRadius: "14px" },
-    footerActionLink: { color: "#2f7a5c", fontWeight: 700 },
+    footerActionLink: { color: "#4f46e5", fontWeight: 700 },
   },
 };
 
@@ -83,7 +84,10 @@ export function AuthShell({
         </div>
       </aside>
 
-      <section className="auth-main">{children}</section>
+      <section className="auth-main">
+        <ThemeToggle className="auth-theme" />
+        {children}
+      </section>
     </main>
   );
 }

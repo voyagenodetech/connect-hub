@@ -6,6 +6,12 @@ import Link from "next/link";
 import { UserButton } from "@clerk/nextjs";
 import { submitKyc, submitLoan, submitWithdrawal } from "@/app/actions";
 import type { LoanRecord } from "@/lib/db";
+import ThemeToggle from "@/components/theme-toggle";
+import ProgressTracker from "@/components/progress-tracker";
+import CollateralEstimator, {
+  emptyDraft,
+  type Draft,
+} from "@/components/collateral-estimator";
 
 type Withdrawal = {
   id: string;
@@ -58,6 +64,7 @@ export default function Dashboard({
     [notice, setNotice] = useState(""),
     [error, setError] = useState(false),
     [busy, setBusy] = useState(false);
+  const [draft, setDraft] = useState<Draft>(emptyDraft);
   const noticeText = notice;
   async function submit(
     action: (fd: FormData) => Promise<void>,
@@ -71,6 +78,7 @@ export default function Dashboard({
     try {
       await action(new FormData(form));
       form.reset();
+      setDraft(emptyDraft);
       setNotice("Submitted successfully. You can follow its status here.");
       router.refresh();
     } catch (err) {
@@ -114,7 +122,11 @@ export default function Dashboard({
             </button>
           ))}
           {isAdmin && (
-            <Link className="nav-item" href="/admin" onClick={() => setSidebarOpen(false)}>
+            <Link
+              className="nav-item"
+              href="/admin"
+              onClick={() => setSidebarOpen(false)}
+            >
               <span className="nav-icon">▦</span>Admin workspace
             </Link>
           )}
@@ -153,6 +165,7 @@ export default function Dashboard({
           </div>
           <div className="top-user">
             <span className="greeting">Good to see you, {name}</span>
+            <ThemeToggle />
             <button className="icon-button" aria-label="Notifications">
               ♧<i className="notif-dot" />
             </button>
@@ -196,6 +209,20 @@ export default function Dashboard({
                   Explore options ↗
                 </button>
               </div>
+
+              <section className="panel tracker-panel">
+                <div className="panel-head">
+                  <h3>Your progress</h3>
+                  <span className="eyebrow-small">
+                    From verification to approval
+                  </span>
+                </div>
+                <ProgressTracker
+                  kycStatus={kycStatus}
+                  loans={loans}
+                  onGo={setSection}
+                />
+              </section>
               <div className="stats-grid">
                 <Stat
                   icon="◈"
@@ -476,7 +503,20 @@ export default function Dashboard({
                       NO OBLIGATION TO ACCEPT
                     </span>
                   </div>
-                  <form onSubmit={(e) => submit(submitLoan, e)}>
+                  <form
+                    onSubmit={(e) => submit(submitLoan, e)}
+                    onChange={(e) => {
+                      const fd = new FormData(e.currentTarget);
+                      setDraft({
+                        amount: Number(fd.get("amount")) || 0,
+                        collateralAsset: String(
+                          fd.get("collateralAsset") || "BTC",
+                        ),
+                        collateralAmount:
+                          Number(fd.get("collateralAmount")) || 0,
+                      });
+                    }}
+                  >
                     <div className="form-row">
                       <label>
                         Loan amount (USD)
@@ -522,6 +562,7 @@ export default function Dashboard({
                         />
                       </label>
                     </div>
+                    <CollateralEstimator draft={draft} />
                     <div className="notice">
                       Collateral is the crypto you propose to pledge as security
                       for the loan. Enter its quantity in the selected asset

@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
 :root {
   --ink: #0a1f1a;
@@ -2565,4 +2565,1384 @@ a.contact-value:hover,
     align-items: start;
     padding: 28px 16px 48px;
   }
+}
+
+/* ═════════ Append to the END of globals.css (after globals-additions.css) ═════════ */
+
+/* ───────── Theme toggle ───────── */
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  line-height: 1;
+  transition:
+    transform 0.25s,
+    background 0.2s;
+}
+.theme-toggle:hover {
+  transform: rotate(18deg);
+}
+.topbar-dark .theme-toggle,
+.auth-theme {
+  background: #ffffff14;
+  border-color: #ffffff26;
+  color: #fff;
+}
+.auth-main {
+  position: relative;
+}
+.auth-theme {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.workspace-top .theme-toggle {
+  width: 38px;
+  height: 38px;
+}
+@media (max-width: 700px) {
+  .topbar .theme-toggle {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* ───────── Live price ticker (inside hero) ───────── */
+.ticker-bar {
+  position: relative;
+  z-index: 3;
+  border-top: 1px solid #ffffff14;
+  background: #06201acc;
+}
+.ticker-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 30px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  font-size: 13px;
+  color: #b5cfc4;
+}
+.ticker-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--mint);
+}
+.ticker-live i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 4px #8cf0b62b;
+}
+.tick b {
+  color: #fff;
+  margin-right: 4px;
+}
+.tick em {
+  font-style: normal;
+  font-weight: 600;
+  margin-left: 4px;
+}
+.tick .up {
+  color: var(--mint);
+}
+.tick .down {
+  color: #ff9d8c;
+}
+
+/* ───────── Loan calculator ───────── */
+.calc {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.calc-card {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  border-radius: 40px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.calc-controls {
+  padding: 52px 52px 48px;
+}
+.calc-controls h2 {
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  margin: 12px 0 12px;
+}
+.calc-controls > p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0 0 32px;
+}
+.calc-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.calc-label b {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.calc-range {
+  width: 100%;
+  accent-color: #2f9a5f;
+  height: 6px;
+}
+.calc-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 8px 0 30px;
+}
+.calc-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.calc-terms button {
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.calc-terms button.on {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--lime);
+}
+.calc-result {
+  padding: 52px 48px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse 80% 60% at 100% 0%, #1b7a5a66, transparent 70%),
+    var(--forest);
+  display: flex;
+  flex-direction: column;
+}
+.calc-result-label {
+  font-size: 14px;
+  color: #a9c4b9;
+}
+.calc-pay {
+  font-size: clamp(44px, 6vw, 64px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  color: var(--lime);
+  margin: 6px 0 22px;
+}
+.calc-split {
+  height: 10px;
+  border-radius: 999px;
+  background: #f4cd62;
+  overflow: hidden;
+}
+.calc-split i {
+  display: block;
+  height: 100%;
+  background: var(--mint);
+  transition: width 0.2s;
+}
+.calc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin: 12px 0 24px;
+  font-size: 12px;
+  color: #b5cfc4;
+}
+.calc-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.dot-a {
+  background: var(--mint);
+}
+.dot-b {
+  background: #f4cd62;
+}
+.calc-rows > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-top: 1px solid #ffffff1f;
+  font-size: 14px;
+  color: #b5cfc4;
+}
+.calc-rows b {
+  color: #fff;
+}
+.calc-result .button {
+  margin-top: 22px;
+  align-self: flex-start;
+}
+.calc-result small {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #86a498;
+}
+
+/* ───────── FAQ ───────── */
+.faq {
+  padding-top: 96px;
+}
+.faq-list {
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  gap: 10px;
+}
+.faq-list details {
+  border-radius: 22px;
+  background: var(--paper);
+  padding: 0 24px;
+}
+.faq-list summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 22px 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.faq-list summary::after {
+  content: "+";
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--forest);
+  color: var(--lime);
+  font-size: 18px;
+  line-height: 1;
+}
+.faq-list details[open] summary::after {
+  content: "−";
+}
+.faq-list details p {
+  margin: 0;
+  padding: 0 0 22px;
+  max-width: 660px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+.faq-list a {
+  color: #2f7a5c;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ───────── Dashboard: progress tracker ───────── */
+.tracker-panel {
+  margin-bottom: 16px;
+}
+.tracker {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.trk {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.trk:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 44px;
+  right: -10px;
+  top: 16px;
+  height: 2px;
+  background: var(--line);
+}
+.trk.done:not(:last-child)::after {
+  background: var(--lime);
+}
+.trk-dot {
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.trk.done .trk-dot {
+  background: var(--lime);
+  color: #0a2820;
+}
+.trk.current .trk-dot {
+  background: var(--forest);
+  color: var(--lime);
+  box-shadow: 0 0 0 4px #d4f76b66;
+}
+.trk-text {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+.trk-text b {
+  font-size: 14px;
+}
+.trk-text span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.trk-cta {
+  margin-top: 8px;
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+/* ───────── Dashboard: collateral estimator ───────── */
+.estimate {
+  margin: 0 0 14px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--p-lime);
+  font-size: 13px;
+}
+.estimate > b {
+  font-size: 14px;
+}
+.estimate p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.estimate-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.estimate-head span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.estimate-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.estimate small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.estimate strong {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+.est-stress-title {
+  margin: 16px 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.est-stress {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.est-stress > div {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #ffffff80;
+}
+.est-stress b {
+  font-size: 16px;
+  letter-spacing: -0.03em;
+}
+
+/* ───────── Responsive for new pieces ───────── */
+@media (max-width: 1000px) {
+  .calc-card {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .calc-controls,
+  .calc-result {
+    padding: 32px 24px;
+  }
+  .calc-card {
+    border-radius: 30px;
+  }
+  .faq {
+    padding-top: 64px;
+  }
+  .faq-list details {
+    padding: 0 18px;
+  }
+  .tracker {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .trk {
+    grid-template-columns: 34px 1fr;
+    column-gap: 14px;
+    align-items: start;
+  }
+  .trk:not(:last-child)::after {
+    left: 16px;
+    right: auto;
+    top: 40px;
+    bottom: -22px;
+    width: 2px;
+    height: auto;
+  }
+  .estimate-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ═════════ DARK THEME ═════════
+   Palette lives in the variables below. To re-theme dark mode,
+   edit these values (and the :root block in globals.css for light). */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e7f3ed;
+  --muted: #97afa4;
+  --paper: #102a22;
+  --line: #1f3d33;
+  --p-lime: #243f20;
+  --p-mint: #12372c;
+  --p-blue: #14314b;
+  --p-yellow: #40371a;
+}
+[data-theme="dark"] body {
+  background: #07150f;
+  color: var(--ink);
+}
+[data-theme="dark"] .trust-strip {
+  background: #07150f;
+  border-color: var(--line);
+}
+[data-theme="dark"] .trust-inner > span {
+  color: #6f9487;
+}
+[data-theme="dark"] .trust-inner div {
+  color: #8fa89c;
+}
+[data-theme="dark"] .section-kicker,
+[data-theme="dark"] .fp-kicker,
+[data-theme="dark"] .eyebrow-small {
+  color: #7fe0a9;
+}
+
+/* buttons */
+[data-theme="dark"] .button-dark,
+[data-theme="dark"] .button-green {
+  background: var(--lime);
+  color: #0a2820;
+}
+[data-theme="dark"] .button-dark:hover,
+[data-theme="dark"] .button-green:hover {
+  background: #e3ff8a;
+}
+[data-theme="dark"] .button-outline {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+[data-theme="dark"] .ftab-list label {
+  color: var(--muted);
+  border-color: var(--line);
+}
+[data-theme="dark"] #ft1:checked ~ .ftab-list label[for="ft1"],
+[data-theme="dark"] #ft2:checked ~ .ftab-list label[for="ft2"],
+[data-theme="dark"] #ft3:checked ~ .ftab-list label[for="ft3"],
+[data-theme="dark"] #ft4:checked ~ .ftab-list label[for="ft4"] {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #0a2820;
+}
+[data-theme="dark"] .calc-terms button.on {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #0a2820;
+}
+
+/* landing surfaces */
+[data-theme="dark"] .v-lime {
+  background: linear-gradient(150deg, #24401f, #1a3317);
+}
+[data-theme="dark"] .v-mint {
+  background: linear-gradient(150deg, #123a2d, #0e2d23);
+}
+[data-theme="dark"] .v-blue {
+  background: linear-gradient(150deg, #14314b, #0f2639);
+}
+[data-theme="dark"] .v-yellow {
+  background: linear-gradient(150deg, #40371a, #2f2813);
+}
+[data-theme="dark"] .mock {
+  background: #0d231c;
+  box-shadow: 0 30px 70px #00000066;
+}
+[data-theme="dark"] .bubble-out {
+  background: #1f6b50;
+}
+[data-theme="dark"] .step-icon,
+[data-theme="dark"] .stat-icon,
+[data-theme="dark"] .contact-icon {
+  background: var(--lime);
+  color: #0a2820;
+}
+[data-theme="dark"] .step-foot {
+  background: #ffffff14;
+  color: var(--lime-soft);
+}
+[data-theme="dark"] .contact-value,
+[data-theme="dark"] .help-card a,
+[data-theme="dark"] .faq-list a {
+  color: var(--lime);
+}
+[data-theme="dark"] .faq-list summary::after {
+  background: var(--lime);
+  color: #0a2820;
+}
+[data-theme="dark"] .trust-points,
+[data-theme="dark"] .step-no {
+  color: var(--lime-soft);
+}
+
+/* muted copy on tinted cards */
+[data-theme="dark"] .stat-top,
+[data-theme="dark"] .stat-bottom,
+[data-theme="dark"] .steps-grid p,
+[data-theme="dark"] .news-card p,
+[data-theme="dark"] .news-card time,
+[data-theme="dark"] .help-card p,
+[data-theme="dark"] .contact-card p,
+[data-theme="dark"] .contact-label,
+[data-theme="dark"] .trust-section p,
+[data-theme="dark"] .page-title-row p,
+[data-theme="dark"] .form-intro,
+[data-theme="dark"] .activity-copy span,
+[data-theme="dark"] .top-user .greeting,
+[data-theme="dark"] .crumb,
+[data-theme="dark"] .empty-state,
+[data-theme="dark"] .data-table td,
+[data-theme="dark"] .quick-card small,
+[data-theme="dark"] .loan-details div,
+[data-theme="dark"] .progress-label {
+  color: var(--muted);
+}
+[data-theme="dark"] .form-panel label,
+[data-theme="dark"] .loan-details b,
+[data-theme="dark"] .quick-card {
+  color: var(--ink);
+}
+[data-theme="dark"] .quick-card b,
+[data-theme="dark"] .data-table td b {
+  color: var(--ink);
+}
+[data-theme="dark"] .quick-card:hover,
+[data-theme="dark"] .quick-card:hover * {
+  color: #0a2820;
+}
+
+/* workspace */
+[data-theme="dark"] .app-shell {
+  background: #07150f;
+}
+[data-theme="dark"] .workspace-top {
+  background: #0b1f19;
+  border-color: var(--line);
+}
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .panel {
+  background: #0d231c;
+  color: var(--ink);
+}
+[data-theme="dark"] .panel {
+  box-shadow: none;
+}
+[data-theme="dark"] .icon-button,
+[data-theme="dark"] .sidebar-toggle {
+  background: var(--paper);
+  color: var(--muted);
+}
+[data-theme="dark"] .icon-button .notif-dot {
+  border-color: var(--paper);
+}
+[data-theme="dark"] .panel-head a,
+[data-theme="dark"] .panel-head button {
+  color: #7fe0a9;
+}
+[data-theme="dark"] .activity-row,
+[data-theme="dark"] .data-table td {
+  border-color: var(--line);
+}
+[data-theme="dark"] .activity-icon {
+  background: var(--p-mint);
+  color: var(--mint);
+}
+[data-theme="dark"] .data-table th {
+  background: var(--paper);
+  color: var(--muted);
+}
+[data-theme="dark"] .data-table tbody tr:hover td {
+  background: #10281f;
+}
+[data-theme="dark"] .form-panel input:focus,
+[data-theme="dark"] .form-panel select:focus,
+[data-theme="dark"] .form-panel textarea:focus {
+  background: #0d231c;
+}
+[data-theme="dark"] .notice {
+  color: #bdf0d6;
+}
+[data-theme="dark"] .notice.error {
+  background: #4a2420;
+  color: #ffb3a3;
+}
+[data-theme="dark"] .badge {
+  color: #c9f58a;
+}
+[data-theme="dark"] .badge.pending {
+  color: #f4d77a;
+}
+[data-theme="dark"] .badge.rejected {
+  background: #4a2420;
+  color: #ffb3a3;
+}
+[data-theme="dark"] .admin-actions button {
+  color: #c9f58a;
+}
+[data-theme="dark"] .loan-review-row .admin-actions:last-child button,
+[data-theme="dark"] .admin-actions:last-child button:only-child {
+  background: #4a2420;
+  color: #ffb3a3;
+}
+[data-theme="dark"] .trk.current .trk-dot {
+  background: var(--lime);
+  color: #0a2820;
+}
+[data-theme="dark"] .est-stress > div {
+  background: #ffffff0f;
+}
+[data-theme="dark"] .auth-theme {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+/* ═════════ LoanProX palette ═════════
+   Append to the VERY END of globals.css (after theme-and-features.css).
+   Also replace the first line of globals.css (the Google Fonts @import) with:
+   @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+*/
+
+:root {
+  --ink: #101322;
+  --muted: #626a85;
+  --forest: #0f1235; /* deep indigo-navy: hero, footer, dark panels */
+  --forest-2: #1b1f5e;
+  --forest-3: #4f46e5;
+  --green: #1b1f5e;
+  --mint: #a5b4fc; /* light accent on dark backgrounds */
+  --lime: #818cf8;
+  --lime-soft: #e0e7ff;
+  --paper: #f6f7fd;
+  --line: #e6e8f3;
+  --p-lime: #eef0ff; /* indigo tint */
+  --p-mint: #dcf7ee; /* emerald tint */
+  --p-blue: #daf3fb; /* cyan tint */
+  --p-yellow: #fdf0d2; /* amber tint */
+  --primary: #6366f1;
+  --primary-600: #4f46e5;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+:focus-visible {
+  outline-color: #818cf8;
+}
+
+/* ───────── Brand mark ───────── */
+.brand-mark,
+.sidebar .brand-mark,
+.topbar-dark .brand-mark,
+.footer .brand-mark,
+.auth-page > .brand .brand-mark,
+.auth-aside .brand-mark,
+.ph-brand .brand-mark {
+  background: linear-gradient(135deg, #2563eb, #6366f1);
+  color: #fff;
+}
+
+/* ───────── Buttons ───────── */
+.button-dark,
+.button-lime,
+.button-green {
+  background: var(--primary);
+  color: #fff;
+}
+.button-dark:hover,
+.button-lime:hover,
+.button-green:hover {
+  background: var(--primary-600);
+  box-shadow: 0 10px 28px #6366f155;
+}
+.button-light {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+.button-outline {
+  color: var(--ink);
+}
+.ftab-list label:hover {
+  background: var(--p-lime);
+}
+#ft1:checked ~ .ftab-list label[for="ft1"],
+#ft2:checked ~ .ftab-list label[for="ft2"],
+#ft3:checked ~ .ftab-list label[for="ft3"],
+#ft4:checked ~ .ftab-list label[for="ft4"],
+.calc-terms button.on {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.calc-range {
+  accent-color: #6366f1;
+}
+
+/* ───────── Text accents ───────── */
+.section-kicker,
+.fp-kicker,
+.eyebrow-small,
+.trust-inner b {
+  color: var(--primary);
+}
+.rates-inner .section-kicker {
+  color: var(--mint);
+}
+.panel-head a,
+.panel-head button,
+.faq-list a,
+.contact-back {
+  color: var(--primary-600);
+}
+.steps-grid p,
+.help-card p,
+.contact-card p,
+.trust-section p,
+.news-card p,
+.stat-bottom,
+.contact-label,
+.step-no {
+  color: var(--muted);
+}
+.check {
+  color: #10b981;
+}
+
+/* ───────── Hero, stage, phone ───────── */
+.hero-shell {
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 100%, #4f46e566, transparent 70%),
+    linear-gradient(180deg, #080a22 0%, #0f1235 55%, #151a4a 100%);
+}
+.stage-glow {
+  background: radial-gradient(closest-side, #6366f155, transparent);
+}
+.phone {
+  box-shadow:
+    0 0 0 1px #ffffff26,
+    0 30px 120px #6366f14d;
+}
+.ph-balance {
+  background: linear-gradient(145deg, #312e81, #6366f1);
+}
+.ph-balance:after {
+  background: radial-gradient(closest-side, #a5b4fc66, transparent);
+}
+.ph-actions i {
+  background: var(--primary);
+  color: #fff;
+}
+.chart-bars i {
+  background: #c7d2fe;
+}
+.chart-bars i:nth-child(4n) {
+  background: #818cf8;
+}
+.chart-bars i:nth-child(7n) {
+  background: #4f46e5;
+}
+.fc-1 {
+  background: linear-gradient(160deg, #e0e7ff, #a5b4fc);
+}
+.fc-2 {
+  background: linear-gradient(160deg, #5b5ff0, #2a2b8f);
+}
+.fc-3 {
+  background: linear-gradient(160deg, #cffafe, #67e8f9);
+}
+.fc-4 {
+  background: linear-gradient(160deg, #fef3c7, #fbbf24);
+}
+.ticker-bar {
+  background: #080a22cc;
+}
+.tick .up {
+  color: #34d399;
+}
+.ticker-live,
+.ticker-live i {
+  color: var(--mint);
+}
+.ticker-live i {
+  background: var(--mint);
+  box-shadow: 0 0 0 4px #a5b4fc33;
+}
+.live-dot {
+  background: var(--mint);
+  box-shadow: 0 0 0 4px #a5b4fc33;
+}
+
+/* ───────── Landing sections ───────── */
+.v-lime {
+  background: linear-gradient(150deg, #e0e7ff, #c7d2fe);
+}
+.v-mint {
+  background: linear-gradient(150deg, #d1fae5, #a7f3d0);
+}
+.v-blue {
+  background: linear-gradient(150deg, #cffafe, #a5f3fc);
+}
+.v-yellow {
+  background: linear-gradient(150deg, #fef3c7, #fde68a);
+}
+.bubble-out {
+  background: var(--primary);
+}
+.step-icon,
+.contact-icon,
+.faq-list summary::after {
+  background: var(--primary);
+  color: #fff;
+}
+.step-foot {
+  color: var(--forest-2);
+}
+.rates-section {
+  background:
+    radial-gradient(ellipse 50% 70% at 0% 0%, #6366f155, transparent 70%),
+    var(--forest);
+}
+.calc-result {
+  background:
+    radial-gradient(ellipse 80% 60% at 100% 0%, #6366f166, transparent 70%),
+    var(--forest);
+}
+.trust-section {
+  background: linear-gradient(150deg, #e0e7ff, #f3e8ff);
+}
+.trust-stamp:after {
+  border-color: #6366f1;
+}
+.trust-points {
+  color: var(--forest-2);
+}
+
+/* ───────── Auth ───────── */
+.auth-aside {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 100%, #4f46e566, transparent 70%),
+    linear-gradient(180deg, #080a22 0%, #0f1235 60%, #151a4a 100%);
+}
+.auth-page {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 100%, #4f46e566, transparent 70%),
+    linear-gradient(180deg, #080a22, #0f1235);
+}
+.auth-card {
+  background: linear-gradient(160deg, #e0e7ff, #a5b4fc);
+}
+.auth-points span b {
+  color: var(--mint);
+}
+
+/* ───────── Workspace: white sidebar, indigo active item ───────── */
+.app-shell {
+  background: #f7f8fc;
+}
+.sidebar {
+  background: #fff;
+  color: var(--ink);
+  border-right: 1px solid var(--line);
+}
+.sidebar .brand {
+  color: var(--ink);
+}
+.workspace-label {
+  color: #98a0bd;
+}
+.nav-item {
+  color: #4b5472;
+}
+.nav-item:hover {
+  background: #f1f2ff;
+  color: var(--primary-600);
+}
+.nav-item.active {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 8px 20px #6366f133;
+}
+.sidebar-help {
+  background: #f5f6ff;
+  border-color: var(--line);
+}
+.sidebar-help b {
+  color: var(--ink);
+}
+.sidebar-help p {
+  color: var(--muted);
+}
+.sidebar-help a {
+  color: var(--primary-600);
+}
+.profile-mini {
+  border-top-color: var(--line);
+}
+.profile-mini b {
+  color: var(--ink);
+}
+.profile-mini span {
+  color: var(--muted);
+}
+.profile-avatar,
+.profile-mini .profile-avatar {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+.workspace-top {
+  background: #fff;
+}
+.theme-toggle,
+.icon-button {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.icon-button .notif-dot {
+  background: #ef4444;
+  border-color: #fff;
+}
+.sidebar-toggle {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+/* Pastel alert-style banner (like the template's AI Risk Alert) */
+.welcome-card {
+  background: linear-gradient(120deg, #efe9ff 0%, #fde8f3 60%, #fdeae4 100%);
+  border: 1px solid #f0e4f6;
+  color: var(--ink);
+}
+.welcome-card:after {
+  display: none;
+}
+.welcome-card h2 {
+  color: var(--ink);
+}
+.welcome-card p {
+  color: #4b5472;
+}
+.welcome-card .button {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Cards: white, bordered, icon squares in the template's accent colours */
+.stat-card,
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: none;
+}
+.stats-grid .stat-card:nth-child(n) {
+  background: #fff;
+}
+.stat-top {
+  color: var(--ink);
+  font-weight: 600;
+}
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 18px;
+}
+.stats-grid .stat-card:nth-child(1) .stat-icon {
+  background: #06b6d4;
+}
+.stats-grid .stat-card:nth-child(2) .stat-icon {
+  background: #10b981;
+}
+.stats-grid .stat-card:nth-child(3) .stat-icon {
+  background: #8b5cf6;
+}
+.stats-grid .stat-card:nth-child(4) .stat-icon {
+  background: #f59e0b;
+}
+.stat-value {
+  font-size: 30px;
+}
+.activity-icon {
+  background: #eef0ff;
+  color: var(--primary-600);
+}
+.quick-card:hover,
+.quick-card:hover * {
+  color: #fff;
+}
+.quick-card:hover {
+  background: var(--primary);
+}
+.help-card a {
+  color: var(--primary-600);
+}
+.contact-value {
+  color: var(--forest-2);
+}
+.progress-line i {
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+}
+.form-panel input,
+.form-panel select,
+.form-panel textarea {
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.form-panel input:focus,
+.form-panel select:focus,
+.form-panel textarea:focus {
+  background: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px #6366f12e;
+}
+.data-table th {
+  color: #6b7390;
+}
+.data-table tbody tr:hover td {
+  background: #fafaff;
+}
+.tab-link.active {
+  background: var(--primary);
+  color: #fff;
+}
+.trk.done .trk-dot {
+  background: var(--primary);
+  color: #fff;
+}
+.trk.done:not(:last-child)::after {
+  background: var(--primary);
+}
+.trk.current .trk-dot {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 0 4px #6366f144;
+}
+
+/* Status chips: semantic colours like the template */
+.badge {
+  background: #d1fae5;
+  color: #047857;
+}
+.badge.pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+.badge.rejected {
+  background: #ffe4e6;
+  color: #be123c;
+}
+.admin-actions button {
+  background: #eef0ff;
+  color: #4338ca;
+}
+.admin-actions button:hover {
+  background: #e0e7ff;
+}
+.loan-review-row .admin-actions:last-child button,
+.admin-actions:last-child button:only-child {
+  background: #ffe4e6;
+  color: #be123c;
+}
+.notice.error {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+/* ═════════ DARK THEME (indigo-navy) ═════════ */
+[data-theme="dark"] {
+  --ink: #e8eaff;
+  --muted: #9aa3c7;
+  --paper: #181c48;
+  --line: #262b5e;
+  --p-lime: #23275e;
+  --p-mint: #0f3a35;
+  --p-blue: #0e3447;
+  --p-yellow: #3d3216;
+}
+[data-theme="dark"] body,
+[data-theme="dark"] .trust-strip,
+[data-theme="dark"] .app-shell {
+  background: #0b0d24;
+}
+[data-theme="dark"] .workspace-top {
+  background: #10133a;
+  border-color: var(--line);
+}
+[data-theme="dark"] .sidebar {
+  background: #0d1030;
+  border-color: var(--line);
+}
+[data-theme="dark"] .sidebar .brand {
+  color: #fff;
+}
+[data-theme="dark"] .nav-item {
+  color: #a3abd0;
+}
+[data-theme="dark"] .nav-item:hover {
+  background: #ffffff12;
+  color: #fff;
+}
+[data-theme="dark"] .nav-item.active {
+  background: var(--primary);
+  color: #fff;
+}
+[data-theme="dark"] .sidebar-help {
+  background: #ffffff0d;
+  border-color: var(--line);
+}
+[data-theme="dark"] .sidebar-help b,
+[data-theme="dark"] .profile-mini b {
+  color: #fff;
+}
+[data-theme="dark"] .sidebar-help a {
+  color: var(--mint);
+}
+[data-theme="dark"] .profile-avatar,
+[data-theme="dark"] .profile-mini .profile-avatar {
+  background: #2d3278;
+  color: #c7d2fe;
+}
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .panel,
+[data-theme="dark"] .mock,
+[data-theme="dark"] .stats-grid .stat-card:nth-child(n) {
+  background: #12153a;
+  border-color: var(--line);
+  color: var(--ink);
+}
+[data-theme="dark"] .welcome-card {
+  background: linear-gradient(120deg, #25225f 0%, #3a1f5a 60%, #4a2347 100%);
+  border-color: var(--line);
+}
+[data-theme="dark"] .welcome-card h2 {
+  color: #fff;
+}
+[data-theme="dark"] .welcome-card p {
+  color: #c7cbea;
+}
+[data-theme="dark"] .theme-toggle,
+[data-theme="dark"] .icon-button,
+[data-theme="dark"] .sidebar-toggle {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
+}
+[data-theme="dark"] .icon-button .notif-dot {
+  border-color: var(--paper);
+}
+[data-theme="dark"] .topbar-dark .theme-toggle,
+[data-theme="dark"] .auth-theme.theme-toggle {
+  color: #fff;
+}
+[data-theme="dark"] .button-dark,
+[data-theme="dark"] .button-green,
+[data-theme="dark"] .button-lime {
+  background: var(--primary);
+  color: #fff;
+}
+[data-theme="dark"] .button-dark:hover,
+[data-theme="dark"] .button-green:hover,
+[data-theme="dark"] .button-lime:hover {
+  background: #818cf8;
+}
+[data-theme="dark"] .button-outline {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+[data-theme="dark"] #ft1:checked ~ .ftab-list label[for="ft1"],
+[data-theme="dark"] #ft2:checked ~ .ftab-list label[for="ft2"],
+[data-theme="dark"] #ft3:checked ~ .ftab-list label[for="ft3"],
+[data-theme="dark"] #ft4:checked ~ .ftab-list label[for="ft4"],
+[data-theme="dark"] .calc-terms button.on {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+[data-theme="dark"] .section-kicker,
+[data-theme="dark"] .fp-kicker,
+[data-theme="dark"] .eyebrow-small,
+[data-theme="dark"] .trust-inner b,
+[data-theme="dark"] .panel-head a,
+[data-theme="dark"] .panel-head button {
+  color: var(--mint);
+}
+[data-theme="dark"] .contact-value,
+[data-theme="dark"] .help-card a,
+[data-theme="dark"] .faq-list a,
+[data-theme="dark"] .contact-back {
+  color: #c7d2fe;
+}
+[data-theme="dark"] .step-icon,
+[data-theme="dark"] .contact-icon,
+[data-theme="dark"] .faq-list summary::after {
+  background: var(--primary);
+  color: #fff;
+}
+[data-theme="dark"] .v-lime {
+  background: linear-gradient(150deg, #23275e, #1a1d4a);
+}
+[data-theme="dark"] .v-mint {
+  background: linear-gradient(150deg, #0f3a35, #0b2b28);
+}
+[data-theme="dark"] .v-blue {
+  background: linear-gradient(150deg, #0e3447, #0a2636);
+}
+[data-theme="dark"] .v-yellow {
+  background: linear-gradient(150deg, #3d3216, #2d260f);
+}
+[data-theme="dark"] .trust-section {
+  background: linear-gradient(150deg, #1d2160, #2d1f5a);
+}
+[data-theme="dark"] .bubble-out {
+  background: var(--primary);
+}
+[data-theme="dark"] .activity-icon {
+  background: #2d3278;
+  color: #c7d2fe;
+}
+[data-theme="dark"] .data-table th {
+  background: var(--paper);
+  color: var(--muted);
+}
+[data-theme="dark"] .data-table tbody tr:hover td {
+  background: #161a45;
+}
+[data-theme="dark"] .form-panel input,
+[data-theme="dark"] .form-panel select,
+[data-theme="dark"] .form-panel textarea {
+  background: var(--paper);
+  border-color: var(--line);
+}
+[data-theme="dark"] .form-panel input:focus,
+[data-theme="dark"] .form-panel select:focus,
+[data-theme="dark"] .form-panel textarea:focus {
+  background: #1d2255;
+  border-color: var(--primary);
+}
+[data-theme="dark"] .notice {
+  color: #a7f3d0;
+}
+[data-theme="dark"] .notice.error {
+  background: #4c1d2b;
+  color: #fda4af;
+}
+[data-theme="dark"] .badge {
+  background: #0f3a35;
+  color: #6ee7b7;
+}
+[data-theme="dark"] .badge.pending {
+  background: #3d3216;
+  color: #fcd34d;
+}
+[data-theme="dark"] .badge.rejected {
+  background: #4c1d2b;
+  color: #fda4af;
+}
+[data-theme="dark"] .admin-actions button {
+  background: #23275e;
+  color: #c7d2fe;
+}
+[data-theme="dark"] .loan-review-row .admin-actions:last-child button,
+[data-theme="dark"] .admin-actions:last-child button:only-child {
+  background: #4c1d2b;
+  color: #fda4af;
+}
+[data-theme="dark"] .trk.current .trk-dot,
+[data-theme="dark"] .trk.done .trk-dot {
+  background: var(--primary);
+  color: #fff;
+}
+[data-theme="dark"] .trk.current .trk-dot {
+  box-shadow: 0 0 0 4px #6366f155;
+}
+[data-theme="dark"] .quick-card {
+  background: var(--paper);
+}
+[data-theme="dark"] .quick-card:hover {
+  background: var(--primary);
 }

@@ -15,6 +15,7 @@ import {
 } from "@/app/actions";
 import type { LoanRecord, NewsRecord } from "@/lib/db";
 import AdminPasswordForm from "@/components/admin-password-form";
+import ThemeToggle from "@/components/theme-toggle";
 
 type Account = {
   id: string;
@@ -134,7 +135,11 @@ export default function AdminDashboard({
               )}
             </button>
           ))}
-          <Link href="/dashboard" className="nav-item" onClick={() => setSidebarOpen(false)}>
+          <Link
+            href="/dashboard"
+            className="nav-item"
+            onClick={() => setSidebarOpen(false)}
+          >
             <span className="nav-icon">↩</span>Borrower view
           </Link>
         </div>
@@ -171,6 +176,7 @@ export default function AdminDashboard({
           </div>
           <div className="top-user">
             <span className="greeting">Connect Hub operations</span>
+            <ThemeToggle />
             <UserButton />
           </div>
         </header>
