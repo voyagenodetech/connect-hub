@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 
-export type Sym = "BTC" | "ETH" | "SOL";
-export type Quote = { price: number; change: number };
-export type Quotes = Partial<Record<Sym, Quote>>;
+export type Sym = "BTC" | "ETH" | "SOL"; // the three featured coins in the hero / market panel
+export type Quote = { price: number; change: number; spark?: number[] };
+/** Prices keyed by asset symbol. Any asset in your assets table can appear here. */
+export type Quotes = Record<string, Quote | undefined>;
 
 /** Fetches cached prices from /api/prices and refreshes every 60s. */
 export function useCryptoPrices() {

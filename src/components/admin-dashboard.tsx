@@ -16,24 +16,20 @@ import {
 import type { LoanRecord, NewsRecord } from "@/lib/db";
 import AdminPasswordForm from "@/components/admin-password-form";
 import ThemeToggle from "@/components/theme-toggle";
+import type { AssetRow } from "@/lib/loan-assets";
+import type { KycUser } from "@/components/kyc-details";
+import KycDetails from "@/components/kyc-details";
+import AssetManager from "@/components/asset-manager";
 
-type Account = {
-  id: string;
-  full_name: string;
-  email: string;
-  created_at: string;
-  kyc_status: string;
-  legal_name: string | null;
-  date_of_birth: string | null;
-  country: string | null;
-  kyc_id: string | null;
-};
+type Account = KycUser;
+
 const nav = [
   ["overview", "⌂", "Overview"],
   ["applications", "▤", "Loan applications"],
   ["users", "♙", "Users & KYC"],
   ["withdrawals", "⇧", "Withdrawals"],
   ["news", "▧", "News & updates"],
+  ["assets", "◈", "Assets"],
   ["settings", "⚙", "Settings"],
 ];
 const money = (n: string | number) =>
@@ -54,6 +50,7 @@ export default function AdminDashboard({
   users,
   withdrawals,
   news,
+  assets,
   dbReady,
 }: {
   name: string;
@@ -70,6 +67,7 @@ export default function AdminDashboard({
     email: string;
   }[];
   news: NewsRecord[];
+  assets: AssetRow[];
   dbReady: boolean;
 }) {
   const router = useRouter();
@@ -353,6 +351,8 @@ export default function AdminDashboard({
                         <th>COUNTRY</th>
                         <th>KYC STATUS / REVIEW</th>
                         <th>ACCOUNT</th>
+                        <th>PHONE</th>
+                        <th>DETAILS</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -398,6 +398,10 @@ export default function AdminDashboard({
                               <input type="hidden" name="userId" value={u.id} />
                               <button disabled={busy}>Delete user</button>
                             </form>
+                          </td>
+                          <td>{u.phone || "—"}</td>
+                          <td>
+                            <KycDetails u={u} />
                           </td>
                         </tr>
                       ))}
@@ -514,6 +518,18 @@ export default function AdminDashboard({
               </div>
             </>
           )}
+
+          {section === "assets" && (
+            <>
+              <PageTitle
+                title="Assets"
+                kicker="LENDING MARKETS"
+                desc="Edit the figures borrowers see, and add or remove assets (up to 20)."
+              />
+              <AssetManager assets={assets} />
+            </>
+          )}
+
           {section === "settings" && (
             <>
               <PageTitle
@@ -654,7 +670,7 @@ function LoanTable({
               </td>
               <td>{l.term_months} mo.</td>
               <td>
-                <CopyAddress address={l.wallet_address} />
+                <WalletEvidence loan={l} />
               </td>
               <td>{day(l.created_at)}</td>
               <td>
@@ -697,6 +713,7 @@ function LoanReview({
           {loan.email} · {loan.term_months} months · {day(loan.created_at)}
         </span>
         <span>{loan.purpose}</span>
+        <WalletEvidence loan={loan} />
       </span>
       <form className="admin-actions" onSubmit={(e) => onSubmit(reviewLoan, e)}>
         <input type="hidden" name="id" value={loan.id} />
@@ -861,6 +878,29 @@ function CopyAddress({ address }: { address: string }) {
       >
         {copied ? "Copied" : "Copy"}
       </button>
+    </div>
+  );
+}
+
+function WalletEvidence({ loan }: { loan: LoanRecord }) {
+  return (
+    <div className="wallet-evidence">
+      <CopyAddress address={loan.wallet_address} />
+      {loan.has_qr && (
+        <a
+          className="qr-thumb"
+          href={`/api/admin/loan-qr/${loan.id}`}
+          target="_blank"
+          rel="noreferrer"
+          title="QR code uploaded by the borrower"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`/api/admin/loan-qr/${loan.id}`}
+            alt="Wallet QR code uploaded by the borrower"
+          />
+        </a>
+      )}
     </div>
   );
 }

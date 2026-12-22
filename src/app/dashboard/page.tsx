@@ -1,7 +1,10 @@
+// app/dashboard/page.tsx  (adds the admin-managed assets)
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { getPrisma, type LoanRecord, type WithdrawalRecord } from "@/lib/db";
 import Dashboard from "@/components/dashboard";
 import { hasAdminRole } from "@/lib/authz";
+import { getAssetRows } from "@/lib/assets";
+import type { AssetRow } from "@/lib/loan-assets";
 
 export default async function DashboardPage() {
   const [{ userId }, user] = await Promise.all([auth(), currentUser()]);
@@ -10,6 +13,7 @@ export default async function DashboardPage() {
   let loans: LoanRecord[] = [];
   let kycStatus = "not started";
   let withdrawals: WithdrawalRecord[] = [];
+  let assets: AssetRow[] = [];
   let dbReady = true;
   try {
     const db = getPrisma();
@@ -23,7 +27,7 @@ export default async function DashboardPage() {
       update: { email, fullName },
     });
 
-    const [loanRows, kyc, withdrawalRows] = await Promise.all([
+    const [loanRows, kyc, withdrawalRows, assetRows] = await Promise.all([
       db.loanApplication.findMany({
         where: { userId },
         orderBy: { createdAt: "desc" },
@@ -39,6 +43,7 @@ export default async function DashboardPage() {
         orderBy: { createdAt: "desc" },
         take: 5,
       }),
+      getAssetRows(true),
     ]);
     loans = loanRows.map((loan) => ({
       id: loan.id.toString(),
@@ -61,6 +66,7 @@ export default async function DashboardPage() {
       status: withdrawal.status,
       created_at: withdrawal.createdAt.toISOString(),
     }));
+    assets = assetRows;
   } catch {
     dbReady = false;
   }
@@ -73,6 +79,7 @@ export default async function DashboardPage() {
       loans={loans}
       kycStatus={kycStatus}
       withdrawals={withdrawals}
+      assets={assets}
       dbReady={dbReady}
     />
   );

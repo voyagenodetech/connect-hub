@@ -21,33 +21,52 @@ model AppUser {
 }
 
 model KycSubmission {
-  id           BigInt   @id @default(autoincrement())
-  userId       String   @map("user_id")
-  legalName    String   @map("legal_name")
-  dateOfBirth  DateTime @map("date_of_birth") @db.Date
-  country      String
-  status       String   @default("pending")
-  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  user         AppUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                   BigInt       @id @default(autoincrement())
+  userId               String       @map("user_id")
+  legalName            String       @map("legal_name")
+  dateOfBirth          DateTime     @map("date_of_birth") @db.Date
+  country              String
+  phone                String       @default("")
+  idType               String?      @map("id_type")
+  mothersMaidenNameEnc String?      @map("mothers_maiden_name_enc")
+  ssnEnc               String?      @map("ssn_enc")
+  ssnLast4             String?      @map("ssn_last4")
+  status               String       @default("pending")
+  createdAt            DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  user                 AppUser      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  document             KycDocument?
 
   @@index([userId, createdAt(sort: Desc)], map: "kyc_submissions_user_created_idx")
   @@map("kyc_submissions")
 }
 
+/// Encrypted ID image/PDF. Kept in its own table so normal KYC queries never load the bytes.
+model KycDocument {
+  id        BigInt        @id @default(autoincrement())
+  kycId     BigInt        @unique @map("kyc_id")
+  mime      String
+  data      Bytes
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  kyc       KycSubmission @relation(fields: [kycId], references: [id], onDelete: Cascade)
+
+  @@map("kyc_documents")
+}
+
 model LoanApplication {
-  id               BigInt   @id @default(autoincrement())
-  userId           String   @map("user_id")
-  amount           Decimal  @db.Decimal(14, 2)
-  termMonths       Int      @map("term_months")
+  id               BigInt        @id @default(autoincrement())
+  userId           String        @map("user_id")
+  amount           Decimal       @db.Decimal(14, 2)
+  termMonths       Int           @map("term_months")
   asset            String
-  collateralAsset  String   @map("collateral_asset")
-  collateralAmount Decimal  @map("collateral_amount") @db.Decimal(20, 8)
-  walletAddress    String   @map("wallet_address")
+  collateralAsset  String        @map("collateral_asset")
+  collateralAmount Decimal       @map("collateral_amount") @db.Decimal(20, 8)
+  walletAddress    String        @map("wallet_address")
   purpose          String
-  status           String   @default("pending")
-  adminNote        String   @default("") @map("admin_note")
-  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  user             AppUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status           String        @default("pending")
+  adminNote        String        @default("") @map("admin_note")
+  createdAt        DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  user             AppUser       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  walletQr         LoanWalletQr?
 
   @@index([userId, createdAt(sort: Desc)], map: "loan_applications_user_created_idx")
   @@map("loan_applications")
@@ -78,4 +97,55 @@ model NewsPost {
 
   @@index([published, createdAt(sort: Desc)], map: "news_posts_published_idx")
   @@map("news_posts")
+}
+
+/// QR code image the borrower uploaded for their receiving wallet. Admins see it next to the address.
+model LoanWalletQr {
+  id        BigInt          @id @default(autoincrement())
+  loanId    BigInt          @unique @map("loan_id")
+  mime      String
+  data      Bytes
+  createdAt DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  loan      LoanApplication @relation(fields: [loanId], references: [id], onDelete: Cascade)
+
+  @@map("loan_wallet_qrs")
+}
+
+/// Admin-managed lending markets (max 20, enforced in the app).
+model Asset {
+  id            String   @id /// symbol, e.g. "BTC"
+  name          String
+  glyph         String   @default("")
+  color         String   @default("#6366f1")
+  category      String   @default("crypto") /// "crypto" | "stablecoin"
+  network       String   @default("")
+  coingeckoId   String?  @map("coingecko_id")
+  fixedPrice    Decimal? @map("fixed_price") @db.Decimal(20, 8)
+  supplied      Decimal  @default(0) @db.Decimal(28, 8)
+  borrowed      Decimal  @default(0) @db.Decimal(28, 8)
+  supplyApy     Decimal  @default(0) @map("supply_apy") @db.Decimal(8, 3)
+  borrowApr     Decimal  @default(8.9) @map("borrow_apr") @db.Decimal(8, 3)
+  borrowable    Boolean  @default(true)
+  collateral    Boolean  @default(false)
+  maxLtv        Decimal  @default(0) @map("max_ltv") @db.Decimal(5, 2)
+  liqThreshold  Decimal  @default(0) @map("liq_threshold") @db.Decimal(5, 2)
+  liqPenalty    Decimal  @default(0) @map("liq_penalty") @db.Decimal(5, 2)
+  addressFormat String   @default("other") @map("address_format") /// "evm" | "btc" | "other"
+  enabled       Boolean  @default(true)
+  sortOrder     Int      @default(0) @map("sort_order")
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("assets")
+}
+
+/// Who looked at sensitive data and when.
+model AuditLog {
+  id        BigInt   @id @default(autoincrement())
+  actorId   String   @map("actor_id")
+  action    String
+  targetId  String?  @map("target_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([createdAt(sort: Desc)], map: "audit_logs_created_idx")
+  @@map("audit_logs")
 }

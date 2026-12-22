@@ -2,9 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { LOAN_LIMITS } from "@/lib/loan-config";
 
 const APR = 8.9; // matches the "rates from" figure on the site
-const TERMS = [3, 6, 12, 18, 24];
+const MIN = LOAN_LIMITS.min;
+const MAX = LOAN_LIMITS.max;
+const TERMS = LOAN_LIMITS.terms;
 
 const usd = (n: number, digits = 0) =>
   new Intl.NumberFormat("en-US", {
@@ -14,9 +17,14 @@ const usd = (n: number, digits = 0) =>
     maximumFractionDigits: digits,
   }).format(n);
 
+const chip = (t: number) =>
+  t >= 24 && t % 12 === 0 ? `${t / 12} yr` : `${t} mo`;
+const long = (t: number) =>
+  t >= 24 && t % 12 === 0 ? `${t} months (${t / 12} years)` : `${t} months`;
+
 export default function LoanCalculator() {
-  const [amount, setAmount] = useState(5000);
-  const [term, setTerm] = useState(12);
+  const [amount, setAmount] = useState<number>(MIN);
+  const [term, setTerm] = useState<number>(12);
 
   const r = APR / 100 / 12;
   const payment = (amount * r) / (1 - Math.pow(1 + r, -term));
@@ -40,20 +48,20 @@ export default function LoanCalculator() {
             id="calc-amount"
             className="calc-range"
             type="range"
-            min={500}
-            max={100000}
-            step={100}
+            min={MIN}
+            max={MAX}
+            step={5000}
             value={amount}
             onChange={(e) => setAmount(Number(e.target.value))}
           />
           <div className="calc-scale">
-            <span>$500</span>
-            <span>$100,000</span>
+            <span>{usd(MIN)}</span>
+            <span>{usd(MAX)}</span>
           </div>
 
           <div className="calc-label">
             <span>Repayment term</span>
-            <b>{term} months</b>
+            <b>{long(term)}</b>
           </div>
           <div className="calc-terms" role="group" aria-label="Repayment term">
             {TERMS.map((t) => (
@@ -64,7 +72,7 @@ export default function LoanCalculator() {
                 className={term === t ? "on" : ""}
                 onClick={() => setTerm(t)}
               >
-                {t} mo
+                {chip(t)}
               </button>
             ))}
           </div>

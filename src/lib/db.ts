@@ -36,6 +36,7 @@ export type LoanRecord = {
   created_at: string;
   full_name?: string;
   email?: string;
+  has_qr?: boolean;
 };
 
 export type NewsRecord = {
@@ -61,6 +62,14 @@ export type AdminUserRecord = {
   date_of_birth: string | null;
   country: string | null;
   kyc_id: string | null;
+  phone: string | null;
+  id_type: string | null;
+  ssn_last4: string | null;
+  has_document: boolean;
+  has_ssn: boolean;
+  has_maiden: boolean;
+  doc_mime: string | null;
+  kyc_created_at: string | null;
 };
 export type AdminWithdrawalRecord = {
   id: string;

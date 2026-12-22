@@ -8,6 +8,15 @@ import { submitKyc, submitLoan, submitWithdrawal } from "@/app/actions";
 import type { LoanRecord } from "@/lib/db";
 import ThemeToggle from "@/components/theme-toggle";
 import ProgressTracker from "@/components/progress-tracker";
+import LoanApplyFlow from "@/components/loan-apply-flow";
+import KycPanel from "@/components/kyc-panel";
+import type { AssetRow } from "@/lib/loan-assets";
+import { LOAN_LIMITS } from "@/lib/loan-config";
+import {
+  PortfolioHero,
+  InsightRow,
+  StatCard,
+} from "@/components/dashboard-widgets";
 import CollateralEstimator, {
   emptyDraft,
   type Draft,
@@ -48,6 +57,7 @@ export default function Dashboard({
   loans,
   kycStatus,
   withdrawals,
+  assets,
   dbReady,
 }: {
   name: string;
@@ -56,6 +66,7 @@ export default function Dashboard({
   loans: LoanRecord[];
   kycStatus: string;
   withdrawals: Withdrawal[];
+  assets: AssetRow[];
   dbReady: boolean;
 }) {
   const router = useRouter();
@@ -65,6 +76,7 @@ export default function Dashboard({
     [error, setError] = useState(false),
     [busy, setBusy] = useState(false);
   const [draft, setDraft] = useState<Draft>(emptyDraft);
+  const [applyKey, setApplyKey] = useState(0);
   const noticeText = notice;
   async function submit(
     action: (fd: FormData) => Promise<void>,
@@ -93,6 +105,16 @@ export default function Dashboard({
     }
   }
   const selectedName = nav.find(([id]) => id === section)?.[2] ?? "Overview";
+  const approved = loans.filter((l) => l.status === "approved");
+  const approvedTotal = approved.reduce((n, l) => n + Number(l.amount), 0);
+  const pendingLoans = loans.filter((l) => l.status === "pending").length;
+  const pendingWithdrawals = withdrawals.filter(
+    (w) => w.status === "pending",
+  ).length;
+  const limitPct = Math.min(
+    100,
+    Math.round((approvedTotal / LOAN_LIMITS.max) * 100),
+  );
   return (
     <div className={`app-shell ${sidebarOpen ? "sidebar-open" : ""}`}>
       <button
@@ -111,6 +133,7 @@ export default function Dashboard({
             <button
               key={id}
               onClick={() => {
+                if (id === "apply") setApplyKey((k) => k + 1);
                 setSection(id);
                 setNotice("");
                 setSidebarOpen(false);
@@ -197,18 +220,12 @@ export default function Dashboard({
                   ＋ &nbsp; New loan application
                 </button>
               </div>
-              <div className="welcome-card">
-                <div>
-                  <h2>A little room to make your next move.</h2>
-                  <p>
-                    Explore a loan when the timing feels right. Your crypto
-                    stays in your control.
-                  </p>
-                </div>
-                <button className="button" onClick={() => setSection("apply")}>
-                  Explore options ↗
-                </button>
-              </div>
+              <PortfolioHero
+                name={name}
+                loans={loans}
+                onApply={() => setSection("apply")}
+                onWithdraw={() => setSection("withdraw")}
+              />
 
               <section className="panel tracker-panel">
                 <div className="panel-head">
@@ -223,40 +240,66 @@ export default function Dashboard({
                   onGo={setSection}
                 />
               </section>
+              <InsightRow loans={loans} />
               <div className="stats-grid">
-                <Stat
-                  icon="◈"
-                  label="Active loans"
-                  value={String(
-                    loans.filter((l) => l.status === "approved").length,
-                  ).padStart(2, "0")}
-                  foot="Your current loan agreements"
-                />
-                <Stat
+                <StatCard
                   icon="↗"
                   label="Total borrowed"
-                  value={money(
-                    loans
-                      .filter((l) => l.status === "approved")
-                      .reduce((n, l) => n + Number(l.amount), 0),
-                  )}
-                  foot="Across approved applications"
+                  value={money(approvedTotal)}
+                  pill={{
+                    text: `${approved.length} approved`,
+                    tone: approved.length ? "up" : "flat",
+                  }}
+                  note="across approved loans"
+                  progress={{
+                    label: "Of the $1,000,000 maximum",
+                    pct: limitPct,
+                    right: `${limitPct}%`,
+                  }}
                 />
-                <Stat
+                <StatCard
+                  icon="◈"
+                  label="Active loans"
+                  value={String(approved.length).padStart(2, "0")}
+                  pill={{
+                    text: `${pendingLoans} pending`,
+                    tone: pendingLoans ? "warn" : "flat",
+                  }}
+                  note="awaiting review"
+                />
+                <StatCard
                   icon="◉"
                   label="Identity check"
                   value={title(kycStatus)}
-                  foot={
+                  pill={{
+                    text:
+                      kycStatus === "approved"
+                        ? "Verified"
+                        : kycStatus === "pending"
+                          ? "In review"
+                          : "Not started",
+                    tone:
+                      kycStatus === "approved"
+                        ? "up"
+                        : kycStatus === "pending"
+                          ? "warn"
+                          : "flat",
+                  }}
+                  note={
                     kycStatus === "approved"
                       ? "You’re all set"
-                      : "One step to unlock applications"
+                      : "unlocks applications"
                   }
                 />
-                <Stat
+                <StatCard
                   icon="⇧"
                   label="Withdrawals"
                   value={String(withdrawals.length).padStart(2, "0")}
-                  foot="Recent payout requests"
+                  pill={{
+                    text: `${pendingWithdrawals} pending`,
+                    tone: pendingWithdrawals ? "warn" : "flat",
+                  }}
+                  note="payout requests"
                 />
               </div>
               <div className="dash-columns">
@@ -357,74 +400,16 @@ export default function Dashboard({
                 title="Identity check"
                 desc="A quick verification helps protect your account and keeps lending fair."
               />
-              <div className="content-grid">
-                <section className="panel form-panel">
-                  <div className="panel-head">
-                    <h3>Your identity details</h3>
-                    <Badge status={kycStatus} />
-                  </div>
-                  <p className="form-intro">
-                    Enter your legal details as they appear on your
-                    government-issued ID. A verification specialist will follow
-                    up with secure document instructions.
-                  </p>
-                  <form onSubmit={(e) => submit(submitKyc, e)}>
-                    <label>
-                      Legal name
-                      <input
-                        name="legalName"
-                        placeholder="As shown on your ID"
-                        required
-                        minLength={2}
-                      />
-                    </label>
-                    <div className="form-row">
-                      <label>
-                        Date of birth
-                        <input name="dob" type="date" required />
-                      </label>
-                      <label>
-                        Country or region
-                        <input
-                          name="country"
-                          placeholder="e.g. Nigeria"
-                          required
-                        />
-                      </label>
-                    </div>
-                    <div className="notice">
-                      For your safety, identity documents are collected through
-                      a secure verification provider after this step. Do not
-                      send documents by email.
-                    </div>
-                    <button className="button-green" disabled={busy}>
-                      {busy ? "Submitting…" : "Submit for review →"}
-                    </button>
-                  </form>
-                </section>
-                <aside className="panel">
-                  <div className="panel-head">
-                    <h3>Why we verify</h3>
-                  </div>
-                  <div className="help-card">
-                    <h4>One small step. More peace of mind.</h4>
-                    <p>
-                      Identity checks help prevent fraud and keep your account
-                      secure. Your information is handled with care and is only
-                      used for verification.
-                    </p>
-                  </div>
-                  <div className="activity-row">
-                    <span className="activity-icon">✓</span>
-                    <span className="activity-copy">
-                      <b>Usually reviewed within one business day</b>
-                      <span>
-                        We’ll update your dashboard when there’s news.
-                      </span>
-                    </span>
-                  </div>
-                </aside>
-              </div>
+              <KycPanel
+                kycStatus={kycStatus}
+                onSubmitted={() => {
+                  setError(false);
+                  setNotice(
+                    "Submitted successfully. We’ll update your dashboard when there’s news.",
+                  );
+                  router.refresh();
+                }}
+              />
             </>
           )}
           {section === "loans" && (
@@ -489,174 +474,19 @@ export default function Dashboard({
             </>
           )}
           {section === "apply" && (
-            <>
-              <PageTitle
-                kicker="FIND A LOAN THAT FITS"
-                title="Start an application"
-                desc="Share a few details. We’ll show you the full offer before you commit."
-              />
-              <div className="content-grid">
-                <section className="panel form-panel">
-                  <div className="panel-head">
-                    <h3>Your loan details</h3>
-                    <span className="eyebrow-small">
-                      NO OBLIGATION TO ACCEPT
-                    </span>
-                  </div>
-                  <form
-                    onSubmit={(e) => submit(submitLoan, e)}
-                    onChange={(e) => {
-                      const fd = new FormData(e.currentTarget);
-                      setDraft({
-                        amount: Number(fd.get("amount")) || 0,
-                        collateralAsset: String(
-                          fd.get("collateralAsset") || "BTC",
-                        ),
-                        collateralAmount:
-                          Number(fd.get("collateralAmount")) || 0,
-                      });
-                    }}
-                  >
-                    <div className="form-row">
-                      <label>
-                        Loan amount (USD)
-                        <input
-                          name="amount"
-                          type="number"
-                          min="500"
-                          max="100000"
-                          step="100"
-                          placeholder="5,000"
-                          required
-                        />
-                      </label>
-                      <label>
-                        Repayment term
-                        <select name="term" defaultValue="12">
-                          <option value="3">3 months</option>
-                          <option value="6">6 months</option>
-                          <option value="12">12 months</option>
-                          <option value="18">18 months</option>
-                          <option value="24">24 months</option>
-                        </select>
-                      </label>
-                    </div>
-                    <div className="form-row">
-                      <label>
-                        Collateral asset
-                        <select name="collateralAsset" defaultValue="BTC">
-                          <option>BTC</option>
-                          <option>ETH</option>
-                          <option>SOL</option>
-                        </select>
-                      </label>
-                      <label>
-                        Collateral amount
-                        <input
-                          name="collateralAmount"
-                          type="number"
-                          min="0.00000001"
-                          step="any"
-                          placeholder="0.25"
-                          required
-                        />
-                      </label>
-                    </div>
-                    <CollateralEstimator draft={draft} />
-                    <div className="notice">
-                      Collateral is the crypto you propose to pledge as security
-                      for the loan. Enter its quantity in the selected asset
-                      (for example, 0.25 BTC). It is separate from the amount
-                      you want to borrow. This prototype only records the
-                      proposal; it does not lock or transfer coins.
-                    </div>
-                    <div className="form-row">
-                      <label>
-                        Receive loan in
-                        <select name="asset" defaultValue="USDC">
-                          <option>USDC</option>
-                          <option>USDT</option>
-                          <option>BTC</option>
-                          <option>ETH</option>
-                        </select>
-                      </label>
-                      <label>
-                        Wallet address
-                        <input
-                          name="wallet"
-                          placeholder="Paste your receiving wallet address"
-                          required
-                          minLength={16}
-                        />
-                      </label>
-                    </div>
-                    <label>
-                      What are you planning?
-                      <textarea
-                        name="purpose"
-                        placeholder="A short note helps us understand your goals."
-                        required
-                        minLength={5}
-                      />
-                    </label>
-                    <div className="notice">
-                      Please confirm the receiving address and network
-                      carefully. Crypto transfers can’t be reversed if sent to
-                      the wrong address.
-                    </div>
-                    <button className="button-green" disabled={busy}>
-                      {busy ? "Submitting…" : "Continue to review →"}
-                    </button>
-                  </form>
-                </section>
-                <aside className="panel">
-                  <div className="panel-head">
-                    <h3>Set up a receiving wallet</h3>
-                    <span className="stat-icon">◈</span>
-                  </div>
-                  <p className="form-intro">
-                    You’ll need a wallet you control to receive funds. Coinbase
-                    Wallet is a self-custody option with a straightforward
-                    setup.
-                  </p>
-                  <div className="help-card">
-                    <h4>Coinbase Wallet</h4>
-                    <p>
-                      Create your wallet, choose the correct asset and network,
-                      then copy its public receiving address. BTC and stablecoin
-                      networks may need different wallet types and addresses.
-                    </p>
-                    <a
-                      href="https://wallet.coinbase.com"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Open wallet.coinbase.com ↗
-                    </a>
-                    <br />
-                    <a
-                      href="https://help.coinbase.com/en/wallet/getting-started/what-types-of-crypto-does-wallet-support"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Check supported assets & networks ↗
-                    </a>
-                  </div>
-                  <div className="notice" style={{ marginTop: 12 }}>
-                    Your recovery phrase is the key to your wallet. Write it
-                    down and keep it private. Connect Hub will never ask for it.
-                    Wallet availability and supported networks vary by region.
-                  </div>
-                  <div className="activity-row">
-                    <span className="activity-icon">✓</span>
-                    <span className="activity-copy">
-                      <b>Keep control of your wallet</b>
-                      <span>Connect Hub never needs your private keys.</span>
-                    </span>
-                  </div>
-                </aside>
-              </div>
-            </>
+            <LoanApplyFlow
+              key={applyKey}
+              loans={loans}
+              assets={assets}
+              onSubmitted={() => {
+                setSection("loans");
+                setError(false);
+                setNotice(
+                  "Application submitted. You can follow its status here.",
+                );
+                router.refresh();
+              }}
+            />
           )}
           {section === "withdraw" && (
             <>
@@ -685,11 +515,17 @@ export default function Dashboard({
                     <div className="form-row">
                       <label>
                         Asset
-                        <select name="asset" defaultValue="USDC">
-                          <option>USDC</option>
-                          <option>USDT</option>
-                          <option>BTC</option>
-                          <option>ETH</option>
+                        <select
+                          name="asset"
+                          defaultValue={assets.find((a) => a.borrowable)?.id}
+                        >
+                          {assets
+                            .filter((a) => a.borrowable)
+                            .map((a) => (
+                              <option key={a.id} value={a.id}>
+                                {a.id}
+                              </option>
+                            ))}
                         </select>
                       </label>
                       <label>

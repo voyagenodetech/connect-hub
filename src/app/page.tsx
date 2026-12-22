@@ -121,7 +121,7 @@ export default async function Home() {
                   </div>
                   <div className="ph-balance-label">Borrow up to</div>
                   <div className="big-amount">
-                    $24,000<span>.00</span>
+                    $1,000,000<span>.00</span>
                   </div>
                 </div>
                 <div className="ph-actions">

@@ -1,3 +1,4 @@
+// app/admin/page.tsx  (adds assets, full KYC details and wallet-QR flags)
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import {
@@ -9,6 +10,8 @@ import {
 } from "@/lib/db";
 import AdminDashboard from "@/components/admin-dashboard";
 import { hasAdminRole } from "@/lib/authz";
+import { getAssetRows } from "@/lib/assets";
+import type { AssetRow } from "@/lib/loan-assets";
 
 export default async function AdminPage() {
   const [{ userId }, user] = await Promise.all([auth(), currentUser()]);
@@ -19,6 +22,7 @@ export default async function AdminPage() {
   let users: AdminUserRecord[] = [];
   let withdrawals: AdminWithdrawalRecord[] = [];
   let news: NewsRecord[] = [];
+  let assets: AssetRow[] = [];
   let dbReady = true;
   try {
     const db = getPrisma();
@@ -32,30 +36,39 @@ export default async function AdminPage() {
       update: { email, fullName },
     });
 
-    const [loanRows, userRows, withdrawalRows, newsRows] = await Promise.all([
-      db.loanApplication.findMany({
-        include: { user: { select: { fullName: true, email: true } } },
-        orderBy: { createdAt: "desc" },
-        take: 100,
-      }),
-      db.appUser.findMany({
-        include: {
-          kycSubmissions: { orderBy: { createdAt: "desc" }, take: 1 },
-        },
-        orderBy: { createdAt: "desc" },
-        take: 100,
-      }),
-      db.withdrawal.findMany({
-        include: { user: { select: { fullName: true, email: true } } },
-        orderBy: { createdAt: "desc" },
-        take: 100,
-      }),
-      db.newsPost.findMany({
-        where: { published: true },
-        orderBy: { createdAt: "desc" },
-        take: 20,
-      }),
-    ]);
+    const [loanRows, userRows, withdrawalRows, newsRows, assetRows] =
+      await Promise.all([
+        db.loanApplication.findMany({
+          include: {
+            user: { select: { fullName: true, email: true } },
+            walletQr: { select: { id: true } }, // only checks it exists; the image is served by the admin route
+          },
+          orderBy: { createdAt: "desc" },
+          take: 100,
+        }),
+        db.appUser.findMany({
+          include: {
+            kycSubmissions: {
+              orderBy: { createdAt: "desc" },
+              take: 1,
+              include: { document: { select: { id: true, mime: true } } }, // no bytes loaded
+            },
+          },
+          orderBy: { createdAt: "desc" },
+          take: 100,
+        }),
+        db.withdrawal.findMany({
+          include: { user: { select: { fullName: true, email: true } } },
+          orderBy: { createdAt: "desc" },
+          take: 100,
+        }),
+        db.newsPost.findMany({
+          where: { published: true },
+          orderBy: { createdAt: "desc" },
+          take: 20,
+        }),
+        getAssetRows(false), // include disabled assets so admins can re-enable them
+      ]);
 
     loans = loanRows.map((loan) => ({
       id: loan.id.toString(),
@@ -71,6 +84,7 @@ export default async function AdminPage() {
       created_at: loan.createdAt.toISOString(),
       full_name: loan.user.fullName,
       email: loan.user.email,
+      has_qr: Boolean(loan.walletQr),
     }));
     users = userRows.map((account) => {
       const kyc = account.kycSubmissions[0];
@@ -84,6 +98,13 @@ export default async function AdminPage() {
         date_of_birth: kyc?.dateOfBirth.toISOString().slice(0, 10) ?? null,
         country: kyc?.country ?? null,
         kyc_id: kyc?.id.toString() ?? null,
+        phone: kyc?.phone || null,
+        id_type: kyc?.idType ?? null,
+        ssn_last4: kyc?.ssnLast4 ?? null,
+        has_ssn: Boolean(kyc?.ssnEnc),
+        has_maiden: Boolean(kyc?.mothersMaidenNameEnc),
+        doc_mime: kyc?.document?.mime ?? null,
+        kyc_created_at: kyc?.createdAt.toISOString() ?? null,
       };
     });
     withdrawals = withdrawalRows.map((withdrawal) => ({
@@ -102,6 +123,7 @@ export default async function AdminPage() {
       body: post.body,
       created_at: post.createdAt.toISOString(),
     }));
+    assets = assetRows;
   } catch {
     dbReady = false;
   }
@@ -113,6 +135,7 @@ export default async function AdminPage() {
       users={users}
       withdrawals={withdrawals}
       news={news}
+      assets={assets}
       dbReady={dbReady}
     />
   );

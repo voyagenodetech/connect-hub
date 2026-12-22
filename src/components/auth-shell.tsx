@@ -73,7 +73,7 @@ export function AuthShell({
         <div className="auth-card" aria-hidden="true">
           <div className="fc-label">Borrow up to</div>
           <div className="big-amount">
-            $24,000<span>.00</span>
+            $1,000,000<span>.00</span>
           </div>
           <div className="auth-card-row">
             <span>From</span>
