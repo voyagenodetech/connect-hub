@@ -24,7 +24,7 @@ const ID_TYPES = [
   "National ID card",
   "Residence permit",
 ] as const;
-const MAX_ID_BYTES = 8 * 1024 * 1024;
+const MAX_ID_BYTES = 4 * 1024 * 1024;
 const MAX_QR_BYTES = 4 * 1024 * 1024;
 const PHONE_RE = /^\+?[0-9 ()-]{7,20}$/;
 
