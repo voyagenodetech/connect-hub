@@ -462,36 +462,32 @@ export default function LoanApplyFlow({
               <a href="#wallet-address">I already have one ↓</a>
             </div>
             <p className="form-intro">
-              You’ll need a wallet you control to receive funds. Coinbase Wallet
-              is a self-custody option with a straightforward setup.
+              You’ll need a wallet you control to receive funds. Coinvapro
+              Wallet is a self-custody option with a straightforward setup.
             </p>
             <div className="help-card">
-              <h4>Coinbase Wallet</h4>
+              <h4>Coinvapro Wallet</h4>
               <p>
                 Create your wallet, choose the correct asset and network, then
                 copy its public receiving address. Different assets and networks
                 may need different wallet types and addresses.
               </p>
-              <a
-                href="https://wallet.coinbase.com"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Open wallet.coinbase.com ↗
+              <a href="https://coinvapro.com" target="_blank" rel="noreferrer">
+                Open coinvapro.com ↗
               </a>
               <br />
-              <a
+              {/* <a
                 href="https://help.coinbase.com/en/wallet/getting-started/what-types-of-crypto-does-wallet-support"
                 target="_blank"
                 rel="noreferrer"
               >
                 Check supported assets &amp; networks ↗
-              </a>
+              </a> */}
             </div>
             <div className="notice" style={{ marginTop: 12, marginBottom: 0 }}>
               Your recovery phrase is the key to your wallet. Write it down and
-              keep it private. Connect Hub will never ask for it. Wallet
-              availability and supported networks vary by region.
+              keep it private. Wallet availability and supported networks vary
+              by region.
             </div>
           </section>
 
