@@ -239,8 +239,7 @@ export default async function Home() {
                 <h3>A loan that doesn’t ask you to sell.</h3>
                 <p>
                   Your collateral details stay with you. Identity checks protect
-                  everyone, and we will never ask for your wallet recovery
-                  phrase.
+                  everyone.
                 </p>
                 <Link className="button button-dark" href="/dashboard">
                   Explore your options <Arrow />
@@ -467,13 +466,6 @@ export default async function Home() {
               An identity review, your collateral details, and a wallet you
               control to receive funds. You can follow every step from your
               dashboard.
-            </p>
-          </details>
-          <details>
-            <summary>Will you ever ask for my recovery phrase?</summary>
-            <p>
-              Never. Your recovery phrase is the key to your wallet. Keep it
-              private, and treat any request for it as a scam.
             </p>
           </details>
           <details>

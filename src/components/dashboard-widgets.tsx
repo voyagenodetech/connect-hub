@@ -449,8 +449,7 @@ function WalletCard({ loan }: { loan?: Loan }) {
           </div>
         </div>
         <p className="w-note">
-          You’ll add a wallet you control when you apply. We never need your
-          recovery phrase.
+          You’ll add a wallet you control when you apply.
         </p>
       </section>
     );

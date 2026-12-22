@@ -345,12 +345,6 @@ export default function Dashboard({
                       onClick={() => setSection("withdraw")}
                     />
                   </div>
-                  <div
-                    className="notice"
-                    style={{ marginTop: 14, marginBottom: 0 }}
-                  >
-                    🔒 &nbsp; We’ll never ask for your wallet recovery phrase.
-                  </div>
                 </section>
               </div>
               <section className="panel" style={{ marginTop: 15 }}>
