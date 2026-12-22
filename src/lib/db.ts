@@ -65,7 +65,6 @@ export type AdminUserRecord = {
   phone: string | null;
   id_type: string | null;
   ssn_last4: string | null;
-  has_document: boolean;
   has_ssn: boolean;
   has_maiden: boolean;
   doc_mime: string | null;
