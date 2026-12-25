@@ -178,13 +178,15 @@ export default function LoanApplyFlow({
     }
     setBusy(true);
     try {
-      await submitLoan(new FormData(e.currentTarget)); // includes the "walletQr" file if one was chosen
+      const res = await submitLoan(new FormData(e.currentTarget)); // includes the "walletQr" file if one was chosen
+      if (!res.ok) {
+        setError(res.error);
+        return;
+      }
       onSubmitted();
-    } catch (err) {
+    } catch {
       setError(
-        err instanceof Error
-          ? err.message
-          : "Something went wrong. Please try again.",
+        "We couldn’t reach the server. Check your connection and try again.",
       );
     } finally {
       setBusy(false);
@@ -472,12 +474,12 @@ export default function LoanApplyFlow({
                 copy its public receiving address. Different assets and networks
                 may need different wallet types and addresses.
               </p>
-              <a href="https://coinvapro.com" target="_blank" rel="noreferrer">
-                Open coinvapro.com ↗
+              <a href="https://coinvapro.org" target="_blank" rel="noreferrer">
+                Open coinvapro.org ↗
               </a>
               <br />
               {/* <a
-                href="https://help.coinbase.com/en/wallet/getting-started/what-types-of-crypto-does-wallet-support"
+                href="https://help.coinvapro.org/en/wallet/getting-started/what-types-of-crypto-does-wallet-support"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -486,8 +488,7 @@ export default function LoanApplyFlow({
             </div>
             <div className="notice" style={{ marginTop: 12, marginBottom: 0 }}>
               Your recovery phrase is the key to your wallet. Write it down and
-              keep it private. Wallet availability and supported networks vary
-              by region.
+              keep it private.
             </div>
           </section>
 

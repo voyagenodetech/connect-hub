@@ -3,6 +3,7 @@
 import { useEffect, useState, type DragEvent, type FormEvent } from "react";
 import { submitKyc } from "@/app/actions";
 import { COUNTRIES, US } from "@/lib/countries";
+import { DIAL_CODES, buildPhone } from "@/lib/dial-codes";
 
 const ID_TYPES = [
   "Passport",
@@ -11,7 +12,7 @@ const ID_TYPES = [
   "Residence permit",
 ];
 const ALLOWED = ["image/jpeg", "image/png", "application/pdf"];
-const MAX_MB = 4;
+const MAX_MB = 8;
 
 const formatSsn = (v: string) => {
   const d = v.replace(/\D/g, "").slice(0, 9);
@@ -36,7 +37,7 @@ export default function KycPanel({
   const [legalName, setLegalName] = useState("");
   const [dob, setDob] = useState("");
   const [country, setCountry] = useState("");
-  const [phone, setPhone] = useState("");
+  const [phoneLocal, setPhoneLocal] = useState("");
   const [maiden, setMaiden] = useState("");
   const [ssn, setSsn] = useState("");
   const [showSsn, setShowSsn] = useState(false);
@@ -48,6 +49,7 @@ export default function KycPanel({
   const [error, setError] = useState("");
 
   const isUS = country === US;
+  const dial = DIAL_CODES[country] ?? "";
 
   useEffect(() => {
     if (!file || !file.type.startsWith("image/")) {
@@ -82,6 +84,13 @@ export default function KycPanel({
       setError("Please upload a photo or scan of your government ID.");
       return;
     }
+    const phone = buildPhone(dial, phoneLocal);
+    if (!/^\+\d{7,15}$/.test(phone)) {
+      setError(
+        "Please enter a valid phone number. The country code is added for you.",
+      );
+      return;
+    }
     const ssnDigits = ssn.replace(/\D/g, "");
     if (isUS && ssnDigits.length !== 9) {
       setError("Please enter your 9-digit Social Security Number.");
@@ -91,20 +100,22 @@ export default function KycPanel({
     fd.set("legalName", legalName.trim());
     fd.set("dob", dob);
     fd.set("country", country);
-    fd.set("phone", phone.trim());
+    fd.set("phone", phone);
     fd.set("mothersMaidenName", maiden.trim());
     if (isUS) fd.set("ssn", ssnDigits);
     fd.set("idType", idType);
     fd.set("idDocument", file);
     setBusy(true);
     try {
-      await submitKyc(fd);
+      const res = await submitKyc(fd);
+      if (!res.ok) {
+        setError(res.error);
+        return;
+      }
       onSubmitted();
-    } catch (err) {
+    } catch {
       setError(
-        err instanceof Error
-          ? err.message
-          : "Something went wrong. Please try again.",
+        "We couldn’t reach the server. Check your connection and try again.",
       );
     } finally {
       setBusy(false);
@@ -151,32 +162,17 @@ export default function KycPanel({
               />
             </label>
 
-            <div className="form-row">
-              <label>
-                Date of birth
-                <input
-                  type="date"
-                  required
-                  max={eighteenYearsAgo()}
-                  autoComplete="bday"
-                  value={dob}
-                  onChange={(e) => setDob(e.target.value)}
-                />
-              </label>
-              <label>
-                Phone number
-                <input
-                  type="tel"
-                  inputMode="tel"
-                  placeholder="+234 801 234 5678"
-                  required
-                  pattern="^\+?[0-9 ()\-]{7,20}$"
-                  autoComplete="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                />
-              </label>
-            </div>
+            <label>
+              Date of birth
+              <input
+                type="date"
+                required
+                max={eighteenYearsAgo()}
+                autoComplete="bday"
+                value={dob}
+                onChange={(e) => setDob(e.target.value)}
+              />
+            </label>
 
             <label>
               Country or region
@@ -193,6 +189,34 @@ export default function KycPanel({
                   </option>
                 ))}
               </select>
+            </label>
+
+            <label>
+              Phone number
+              <span className="phone-wrap">
+                <span className={`dial ${dial ? "" : "empty"}`}>
+                  {dial || "+"}
+                </span>
+                <input
+                  type="tel"
+                  inputMode="tel"
+                  required
+                  disabled={!country}
+                  placeholder={
+                    country
+                      ? "Your number, without the country code"
+                      : "Select a country first"
+                  }
+                  autoComplete="tel-national"
+                  value={phoneLocal}
+                  onChange={(e) => setPhoneLocal(e.target.value)}
+                />
+              </span>
+              <small className="field-note">
+                {dial
+                  ? `We add ${dial} for you. Just type your number.`
+                  : "The country code is added when you choose a country."}
+              </small>
             </label>
 
             {isUS && (

@@ -12,6 +12,7 @@ import LoanApplyFlow from "@/components/loan-apply-flow";
 import KycPanel from "@/components/kyc-panel";
 import type { AssetRow } from "@/lib/loan-assets";
 import { LOAN_LIMITS } from "@/lib/loan-config";
+import type { ActionResult } from "@/lib/action-result";
 import {
   PortfolioHero,
   InsightRow,
@@ -21,6 +22,7 @@ import CollateralEstimator, {
   emptyDraft,
   type Draft,
 } from "@/components/collateral-estimator";
+import ProfileSettings from "./profile-settings";
 
 type Withdrawal = {
   id: string;
@@ -79,7 +81,7 @@ export default function Dashboard({
   const [applyKey, setApplyKey] = useState(0);
   const noticeText = notice;
   async function submit(
-    action: (fd: FormData) => Promise<void>,
+    action: (fd: FormData) => Promise<unknown>, // was Promise<void>
     e: FormEvent<HTMLFormElement>,
   ) {
     e.preventDefault();
@@ -88,7 +90,10 @@ export default function Dashboard({
     setNotice("");
     setError(false);
     try {
-      await action(new FormData(form));
+      const res = (await action(new FormData(form))) as
+        | ActionResult
+        | undefined;
+      if (res && !res.ok) throw new Error(res.error); // ← new
       form.reset();
       setDraft(emptyDraft);
       setNotice("Submitted successfully. You can follow its status here.");
@@ -533,9 +538,18 @@ export default function Dashboard({
                       </label>
                     </div>
                     <div className="notice">
-                      Withdrawal requests are reviewed before processing.
-                      Network fees and delivery times depend on the selected
-                      asset and network.
+                      Withdrawal requests are carefully reviewed before
+                      processing to ensure the security and integrity of every
+                      transaction. Processing times and network fees may vary
+                      depending on the selected cryptocurrency and blockchain
+                      network. We take your privacy and financial security
+                      seriously. To help protect users from online scams,
+                      unauthorized tracking, phishing attempts, and potential
+                      cyberattacks, we maintain strict confidentiality around
+                      withdrawal activities and sensitive transaction
+                      information. Our priority is to ensure that every
+                      withdrawal is handled securely, discreetly, and with the
+                      protection of your assets in mind.
                     </div>
                     <button className="button-green" disabled={busy}>
                       {busy ? "Submitting…" : "Request withdrawal →"}
@@ -573,62 +587,9 @@ export default function Dashboard({
               <PageTitle
                 kicker="ACCOUNT PREFERENCES"
                 title="Profile settings"
-                desc="Manage your personal account and sign-in details."
+                desc="Update your name, photo, email and password."
               />
-              <div className="content-grid">
-                <section className="panel">
-                  <div className="panel-head">
-                    <h3>Personal details</h3>
-                  </div>
-                  <div className="activity-row">
-                    <span className="activity-icon">◎</span>
-                    <span className="activity-copy">
-                      <b>{name}</b>
-                      <span>Display name</span>
-                    </span>
-                  </div>
-                  <div className="activity-row">
-                    <span className="activity-icon">✉</span>
-                    <span className="activity-copy">
-                      <b>{email || "Email not available"}</b>
-                      <span>Primary email</span>
-                    </span>
-                  </div>
-                  <p className="form-intro">
-                    Use the account menu to update your name, email, password,
-                    and multi-factor authentication settings.
-                  </p>
-                  <UserButton />
-                  <div style={{ marginTop: 18 }}>
-                    <button
-                      className="button-outline"
-                      onClick={() =>
-                        setNotice(
-                          "Choose your avatar above, then select Manage account to edit profile and security settings.",
-                        )
-                      }
-                    >
-                      How to edit your profile
-                    </button>
-                  </div>
-                </section>
-                <aside className="panel">
-                  <div className="panel-head">
-                    <h3>Sign-in & security</h3>
-                  </div>
-                  <div className="help-card">
-                    <h4>Your account is secured by Clerk</h4>
-                    <p>
-                      Manage password changes, email verification, and available
-                      multi-factor options in your account profile.
-                    </p>
-                  </div>
-                  <div className="notice" style={{ marginTop: 13 }}>
-                    For extra security, use a unique password and turn on
-                    multi-factor authentication in your account settings.
-                  </div>
-                </aside>
-              </div>
+              <ProfileSettings onSaved={() => router.refresh()} />
             </>
           )}
         </main>

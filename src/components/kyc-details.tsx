@@ -47,7 +47,9 @@ export default function KycDetails({ u }: { u: KycUser }) {
     setBusy(true);
     setErr("");
     try {
-      setSecrets(await revealKycSecrets(u.kyc_id!));
+      const res = await revealKycSecrets(u.kyc_id!);
+      if (!res.ok) throw new Error(res.error);
+      setSecrets(res.data);
     } catch (e) {
       setErr(
         e instanceof Error ? e.message : "Could not reveal these details.",

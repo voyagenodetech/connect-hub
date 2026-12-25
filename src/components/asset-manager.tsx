@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { deleteAsset, saveAsset, seedAssets } from "@/app/actions";
 import type { AssetRow } from "@/lib/loan-assets";
 import { MAX_ASSETS } from "@/lib/loan-config";
+import type { ActionResult } from "@/lib/action-result";
 
 const compact = (n: number) =>
   new Intl.NumberFormat("en-US", {
@@ -64,11 +65,12 @@ export default function AssetManager({ assets }: { assets: AssetRow[] }) {
     if (!editing && d.open) d.close();
   }, [editing]);
 
-  async function run(fn: () => Promise<void>, ok: string) {
+  async function run(fn: () => Promise<ActionResult<unknown>>, ok: string) {
     setBusy(true);
     setNotice(null);
     try {
-      await fn();
+      const res = await fn();
+      if (!res.ok) throw new Error(res.error);
       setNotice({ tone: "ok", text: ok });
       setEditing(null);
       router.refresh();

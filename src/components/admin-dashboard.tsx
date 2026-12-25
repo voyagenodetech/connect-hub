@@ -20,6 +20,7 @@ import type { AssetRow } from "@/lib/loan-assets";
 import type { KycUser } from "@/components/kyc-details";
 import KycDetails from "@/components/kyc-details";
 import AssetManager from "@/components/asset-manager";
+import type { ActionResult } from "@/lib/action-result";
 
 type Account = KycUser;
 
@@ -77,7 +78,7 @@ export default function AdminDashboard({
     [busy, setBusy] = useState(false),
     [error, setError] = useState(false);
   async function send(
-    action: (fd: FormData) => Promise<void>,
+    action: (fd: FormData) => Promise<unknown>, // was Promise<void>
     e: FormEvent<HTMLFormElement>,
   ) {
     e.preventDefault();
@@ -86,7 +87,10 @@ export default function AdminDashboard({
     setNotice("");
     setError(false);
     try {
-      await action(new FormData(form));
+      const res = (await action(new FormData(form))) as
+        | ActionResult
+        | undefined;
+      if (res && !res.ok) throw new Error(res.error); // ← new
       form.reset();
       setNotice("Saved successfully.");
       router.refresh();
@@ -633,7 +637,7 @@ function LoanTable({
 }: {
   loans: LoanRecord[];
   onSubmit: (
-    a: (fd: FormData) => Promise<void>,
+    a: (fd: FormData) => Promise<unknown>,
     e: FormEvent<HTMLFormElement>,
   ) => void;
   busy: boolean;
@@ -697,7 +701,7 @@ function LoanReview({
 }: {
   loan: LoanRecord;
   onSubmit: (
-    a: (fd: FormData) => Promise<void>,
+    a: (fd: FormData) => Promise<unknown>,
     e: FormEvent<HTMLFormElement>,
   ) => void;
   busy: boolean;
@@ -741,7 +745,7 @@ function KycReview({
 }: {
   id: string;
   onSubmit: (
-    a: (fd: FormData) => Promise<void>,
+    a: (fd: FormData) => Promise<unknown>,
     e: FormEvent<HTMLFormElement>,
   ) => void;
   busy: boolean;
@@ -778,7 +782,7 @@ function WithdrawalTable({
     email: string;
   }[];
   onSubmit: (
-    a: (fd: FormData) => Promise<void>,
+    a: (fd: FormData) => Promise<unknown>,
     e: FormEvent<HTMLFormElement>,
   ) => void;
   busy: boolean;
@@ -915,7 +919,7 @@ function WithdrawalAction({
   status: string;
   label: string;
   onSubmit: (
-    a: (fd: FormData) => Promise<void>,
+    a: (fd: FormData) => Promise<unknown>,
     e: FormEvent<HTMLFormElement>,
   ) => void;
   busy: boolean;
